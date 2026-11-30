@@ -8,7 +8,7 @@
     It is someone else's address, so the browser does not fill it in.
   - The credentials are a plain summary list: Client ID, Client secret ("[Hidden]"),
     External test environment, Generated on.
-  - One button, "Send".
+  - One button, "Send", with a Cancel link.
 #}
 {% extends "layouts/v11.html" %}
 
@@ -33,18 +33,29 @@
 
     <form method="post" action="{{ providersPath }}/{{ credential.id }}/created" novalidate>
 
-      {{ govukInput({
-        id: "email",
-        name: "email",
-        type: "email",
-        label: { text: "Email address", classes: "govuk-label--s" },
-        classes: "govuk-!-width-two-thirds",
-        value: values.email,
-        errorMessage: { text: errors.email } if errors.email else undefined,
-        autocomplete: "off",
-        spellcheck: false,
-        formGroup: { classes: "govuk-!-margin-bottom-8" }
-      }) }}
+      {# Version B (?variant=b) has the email address below the credentials, next to the button. #}
+      {% if variant === "b" %}
+        <input type="hidden" name="variant" value="b">
+      {% endif %}
+
+      {% set emailField %}
+        {{ govukInput({
+          id: "email",
+          name: "email",
+          type: "email",
+          label: { text: "Email address", classes: "govuk-label--s" },
+          classes: "govuk-!-width-two-thirds",
+          value: values.email,
+          errorMessage: { text: errors.email } if errors.email else undefined,
+          autocomplete: "off",
+          spellcheck: false,
+          formGroup: { classes: "govuk-!-margin-bottom-8" }
+        }) }}
+      {% endset %}
+
+      {% if variant !== "b" %}
+        {{ emailField | safe }}
+      {% endif %}
 
       <h2 class="govuk-heading-m">Credentials</h2>
 
@@ -58,7 +69,14 @@
         ]
       }) }}
 
-      {{ govukButton({ text: "Send", preventDoubleClick: true }) }}
+      {% if variant === "b" %}
+        {{ emailField | safe }}
+      {% endif %}
+
+      <div class="govuk-button-group">
+        {{ govukButton({ text: "Send", preventDoubleClick: true }) }}
+        <a class="govuk-link" href="{{ providersPath }}/{{ credential.id }}">Cancel</a>
+      </div>
 
     </form>
 

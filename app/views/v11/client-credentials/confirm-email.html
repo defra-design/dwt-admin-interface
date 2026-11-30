@@ -1,0 +1,67 @@
+{#
+  Make sure the email address is right, before the credentials are sent. Based
+  on GOV.UK Petitions' "Make sure this is right" page, Pension Credit's "Is this
+  email address correct?" page and DfE's API client check page.
+
+  - Names the software provider and the environment, so a correct-looking
+    address for the wrong provider is easier to spot.
+  - The address is in a field, so the user can change it on this page. Nothing
+    is sent until they select the button.
+  - The button names the action, not "Continue". Cancel goes back to the
+    software provider page without sending.
+#}
+{% extends "layouts/v11.html" %}
+
+{% set version = "v11" %}
+{% set pageName = ("Error: " if errorList.length else "") + "Make sure this email address is right" %}
+{% set activeSection = "providers" %}
+
+{% block beforeContent %}
+  {{ govukBackLink({ text: "Back", href: providersPath + "/" + credential.id + "/created" }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% if errorList.length %}
+      {{ govukErrorSummary({ titleText: "There is a problem", errorList: errorList }) }}
+    {% endif %}
+
+    <span class="govuk-caption-l">{{ credential.clientName }}</span>
+    <h1 class="govuk-heading-l">Make sure this email address is right</h1>
+
+    {{ govukSummaryList({
+      classes: "govuk-!-margin-bottom-8",
+      rows: [
+        { key: { text: "Software provider" }, value: { text: provider.name } },
+        { key: { text: "Environment" }, value: { text: environmentName } }
+      ]
+    }) }}
+
+    <form method="post" action="{{ providersPath }}/{{ credential.id }}/confirm-email" novalidate>
+
+      {{ govukInput({
+        id: "email",
+        name: "email",
+        type: "email",
+        label: { text: "Email address", classes: "govuk-label--s" },
+        hint: { text: "If the email address is wrong, change it here." },
+        classes: "govuk-!-width-two-thirds",
+        value: values.email,
+        errorMessage: { text: errors.email } if errors.email else undefined,
+        autocomplete: "off",
+        spellcheck: false,
+        formGroup: { classes: "govuk-!-margin-bottom-8" }
+      }) }}
+
+      <div class="govuk-button-group">
+        {{ govukButton({ text: "Send " + (environmentName | lower) + " credentials to " + provider.name, preventDoubleClick: true }) }}
+        <a class="govuk-link" href="{{ providersPath }}/{{ credential.id }}">Cancel</a>
+      </div>
+
+    </form>
+
+  </div>
+</div>
+{% endblock %}

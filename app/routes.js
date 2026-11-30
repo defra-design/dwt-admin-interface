@@ -15,6 +15,7 @@ const ccV7 = require('./data/client-credentials-v7')
 const ccFutureSoftwareProviderPage = require('./data/future-software-provider-page-credentials')
 const ccV9 = require('./data/client-credentials-v9')
 const ccV10 = require('./data/client-credentials-v10')
+const domainsV11 = require('./data/provider-names-v11')
 const ccAsBuilt = require('./data/client-credentials-as-built')
 const cf = require('./data/future-case-files')
 const { paginate } = require('./data/pagination')
@@ -4795,7 +4796,7 @@ function registerV11Routes () {
       const credential = findCredential(req, req.params.id)
       if (!credential) return res.redirect(list)
       if (!credential.pendingSecret) return res.redirect(`${list}/${credential.id}`)
-      renderSendForm(res, credential)
+      renderSendForm(res, credential, { variant: req.query.variant === 'b' ? 'b' : undefined })
     })
 
     // Nothing is emailed: the prototype has no backend, and the email address
@@ -4808,14 +4809,62 @@ function registerV11Routes () {
       const values = { email: (req.body.email || '').trim() }
       const errors = validateEmail(values.email)
       if (errors.email) {
-        return renderSendForm(res, credential, { values, errors, errorList: [{ text: errors.email, href: '#email' }] })
+        return renderSendForm(res, credential, { values, errors, errorList: [{ text: errors.email, href: '#email' }], variant: req.body.variant === 'b' ? 'b' : undefined })
       }
+      // Kept only until the credentials are sent, so the confirm page can show it.
+      credential.pendingEmail = values.email
+      res.redirect(`${list}/${credential.id}/confirm-email`)
+    })
+
+    function send (req, res, credential) {
       const message = SENT_MESSAGES[credential.pendingAction] || SENT_MESSAGES.created
       credential.successAlert = { title: 'Credentials sent', text: message(credential.clientName) }
       delete credential.pendingSecret
       delete credential.pendingAction
+      delete credential.pendingEmail
       credential.showNewTag = true
       res.redirect(`${list}/${credential.id}`)
+    }
+
+    // --- Confirm the email address ---
+    // Shows the address in a field, as GOV.UK Petitions does, so the user can
+    // change it on the same page. Nothing is sent until they select the button.
+
+    function findPendingEmail (req, res) {
+      const credential = findCredential(req, req.params.id)
+      if (!credential) { res.redirect(list); return null }
+      if (!credential.pendingSecret) { res.redirect(`${list}/${credential.id}`); return null }
+      if (!credential.pendingEmail) { res.redirect(`${list}/${credential.id}/created`); return null }
+      return credential
+    }
+
+    function renderConfirmEmail (res, credential, options) {
+      res.render(view('client-credentials/confirm-email'), Object.assign({
+        credential,
+        provider: domainsV11.providerFor(credential.clientName),
+        values: { email: credential.pendingEmail },
+        errors: {},
+        errorList: []
+      }, options))
+    }
+
+    router.get(`${list}/:id/confirm-email`, (req, res) => {
+      const credential = findPendingEmail(req, res)
+      if (!credential) return
+      renderConfirmEmail(res, credential)
+    })
+
+    // Whatever is in the field is sent, once it is a valid address.
+    router.post(`${list}/:id/confirm-email`, (req, res) => {
+      const credential = findPendingEmail(req, res)
+      if (!credential) return
+      const values = { email: (req.body.email || '').trim() }
+      const errors = validateEmail(values.email)
+      if (errors.email) {
+        return renderConfirmEmail(res, credential, { values, errors, errorList: [{ text: errors.email, href: '#email' }] })
+      }
+      credential.pendingEmail = values.email
+      send(req, res, credential)
     })
 
     // --- Delete ---

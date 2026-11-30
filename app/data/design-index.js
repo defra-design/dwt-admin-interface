@@ -506,6 +506,15 @@ module.exports = [
         rationaleHref: '/versions/v11'
       },
       {
+        label: 'Version 11 (email address below)',
+        source: 'Prototype',
+        href: '/v11/software-providers/bz6e6zajp1r2o43ha1yzx8p81p',
+        linkNote: 'Select Replace secret, then add ?variant=b to the Send credentials address.',
+        difference: 'The email address field is below the credentials, next to the Send button, with a Cancel link beside the button.',
+        screenshotJourney: { steps: [{ post: '/v11/software-providers/bz6e6zajp1r2o43ha1yzx8p81p/rotate', form: {} }, { get: '/v11/software-providers/bz6e6zajp1r2o43ha1yzx8p81p/created?variant=b' }], expect: 'variant=b' },
+        rationaleHref: '/versions/v11'
+      },
+      {
         label: 'Case file concept',
         source: 'Prototype',
         href: '/future/case-files/software-providers/sp-1001/packages/sp-1001-p1',
@@ -577,6 +586,28 @@ module.exports = [
         difference: 'Heading is “Credentials created”. Client ID and client secret each have their own Copy button, with an MoJ information alert saying the secret is only shown once.',
         screenshotJourney: { steps: [{ post: '/v4/client-credentials/create', form: { softwareProvider: 'Example Software Ltd', clientName: 'Example_Software', environment: 'Test' } }], expect: '/created' },
         rationaleHref: '/versions/v4'
+      }
+    ]
+  },
+  {
+    id: 'check-email-address',
+    name: 'Check the email address',
+    summary: 'Shown after Send credentials, to help make sure the credentials go to the right email address.',
+    variants: [
+      {
+        label: 'Version 11',
+        source: 'Prototype',
+        href: '/v11/software-providers/bz6e6zajp1r2o43ha1yzx8p81p',
+        linkNote: 'Select Replace secret, then send to any email address.',
+        difference: 'The software provider and environment, and the email address in a field to change if it is wrong. Nothing is sent until the user selects the button, which names the action: “Send external test credentials to Meridian Software Ltd”.',
+        screenshotJourney: {
+          steps: [
+            { post: '/v11/software-providers/bz6e6zajp1r2o43ha1yzx8p81p/rotate', form: {} },
+            { post: '/v11/software-providers/bz6e6zajp1r2o43ha1yzx8p81p/created', form: { email: 'api.support@example.com' } }
+          ],
+          expect: '/confirm-email'
+        },
+        rationaleHref: '/versions/v11'
       }
     ]
   },
