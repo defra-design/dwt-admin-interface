@@ -2,6 +2,7 @@
 description: "Spacing between and within elements on a page, using the GOV.UK spacing scale and the proximity principle"
 applyTo: "**"
 ---
+<!-- Generated from .cursor/rules/general/spacing.mdc by npm run sync-rules. Edit that file, not this one. -->
 
 # Spacing
 

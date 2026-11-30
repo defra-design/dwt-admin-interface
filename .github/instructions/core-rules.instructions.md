@@ -2,6 +2,7 @@
 description: "Core non-negotiable rules for any GOV.UK Prototype Kit project"
 applyTo: "**"
 ---
+<!-- Generated from .cursor/rules/general/core-rules.mdc by npm run sync-rules. Edit that file, not this one. -->
 
 # Core rules
 

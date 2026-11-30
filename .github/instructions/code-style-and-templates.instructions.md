@@ -2,6 +2,7 @@
 description: "Code formatting conventions and page-template scaffolding"
 applyTo: "**/*.html,**/*.njk,**/*.js"
 ---
+<!-- Generated from .cursor/rules/general/code-style-and-templates.mdc by npm run sync-rules. Edit that file, not this one. -->
 
 # Code style and templates
 

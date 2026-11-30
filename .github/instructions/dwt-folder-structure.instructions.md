@@ -2,6 +2,7 @@
 description: "Project-specific notes on this repo's folder structure and what to do when creating new work"
 applyTo: "**"
 ---
+<!-- Generated from .cursor/rules/project/dwt-folder-structure.mdc by npm run sync-rules. Edit that file, not this one. -->
 
 # DWT folder structure
 

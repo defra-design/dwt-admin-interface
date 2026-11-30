@@ -3,7 +3,8 @@
     "dev": "govuk-prototype-kit dev",
     "serve": "govuk-prototype-kit serve",
     "start": "govuk-prototype-kit start",
-    "screenshots": "node scripts/design-screenshots.js"
+    "screenshots": "node scripts/design-screenshots.js",
+    "sync-rules": "node scripts/sync-rules.js"
   },
   "dependencies": {
     "@govuk-prototype-kit/common-templates": "3.0.0",

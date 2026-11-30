@@ -2,6 +2,7 @@
 description: "Defra-specific content style and terminology"
 applyTo: "**/*.html,**/*.njk"
 ---
+<!-- Generated from .cursor/rules/defra/defra-content.mdc by npm run sync-rules. Edit that file, not this one. -->
 
 # Defra content
 

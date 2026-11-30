@@ -2,6 +2,7 @@
 description: "Defra-specific accessibility standards and support"
 applyTo: "**/*.html,**/*.njk"
 ---
+<!-- Generated from .cursor/rules/defra/defra-accessibility.mdc by npm run sync-rules. Edit that file, not this one. -->
 
 # Defra accessibility
 

@@ -2,6 +2,7 @@
 description: "Page template conventions specific to this repo"
 applyTo: "**/*.html,**/*.njk"
 ---
+<!-- Generated from .cursor/rules/project/dwt-templates.mdc by npm run sync-rules. Edit that file, not this one. -->
 
 # DWT templates
 

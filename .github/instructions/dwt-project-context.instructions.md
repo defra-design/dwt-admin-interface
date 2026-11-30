@@ -2,6 +2,7 @@
 description: "What this prototype is, who it's for, and the tech it is built with"
 applyTo: "**"
 ---
+<!-- Generated from .cursor/rules/project/dwt-project-context.mdc by npm run sync-rules. Edit that file, not this one. -->
 
 # DWT project context
 

@@ -2,6 +2,7 @@
 description: "Final checklist before proposing any change in this repo"
 applyTo: "**"
 ---
+<!-- Generated from .cursor/rules/project/dwt-quality-checklist.mdc by npm run sync-rules. Edit that file, not this one. -->
 
 # DWT quality checklist
 

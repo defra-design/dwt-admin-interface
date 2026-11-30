@@ -5,7 +5,7 @@ alwaysApply: true
 
 # DWT working practices
 
-Live repo, only one designer committing at the moment, grown organically:
+Live repo, grown organically. An interaction designer and a content designer commit to it:
 
 - Read the neighbouring pages/folders before creating or editing anything, and match their pattern even where it's not the textbook Prototype Kit way.
 - Don't restructure. Never rename, move, or delete existing folders, pages, or routes as a side effect of another task — flag it and ask first.
@@ -19,6 +19,14 @@ Live repo, only one designer committing at the moment, grown organically:
 
 ## Git
 
-- Commit and push straight to `main`. There is currently one designer working on this repo, so no feature branch or pull request is needed. Still check `git status`/`git branch` first, and only commit the files the task touched. If other designers start committing again, revisit this rule.
+- Always check `git status`/`git branch` first, and only commit the files the task touched.
+- The interaction designer commits and pushes straight to `main`.
+- The content designer works on the `content-design` branch and never commits to `main`. Their changes only reach `main` through a pull request on GitHub, which the interaction designer reviews and merges. Before starting work on `content-design`, merge the latest `main` into it so it stays up to date.
+- If you don't know whose changes they are, ask before committing or pushing.
 - Commit messages: short, plain-English, sentence case (e.g. "Add Create/rotate/delete API key journey to software provider detail") — not Conventional Commits.
 - `routes.js`, `app/views/design-and-build.html` and `app/views/tested-with-users.html` are shared, high-traffic files — keep diffs minimal and additive there.
+
+## Rules for VS Code
+
+- `.cursor/rules/` is the only place to edit rules. The VS Code (GitHub Copilot) copies in `.github/instructions/` are generated from it — never edit them directly.
+- After changing, adding or deleting a Cursor rule, run `npm run sync-rules` and commit both folders together.

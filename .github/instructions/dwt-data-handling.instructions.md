@@ -2,6 +2,7 @@
 description: "Session data conventions for this repo"
 applyTo: "**/*.html,**/*.njk,app/routes.js"
 ---
+<!-- Generated from .cursor/rules/project/dwt-data-handling.mdc by npm run sync-rules. Edit that file, not this one. -->
 
 # DWT data handling
 

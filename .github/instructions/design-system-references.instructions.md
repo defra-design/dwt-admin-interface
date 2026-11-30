@@ -2,6 +2,7 @@
 description: "Canonical GOV.UK and cross-government design system references"
 applyTo: "**"
 ---
+<!-- Generated from .cursor/rules/general/design-system-references.mdc by npm run sync-rules. Edit that file, not this one. -->
 
 # Design system references
 

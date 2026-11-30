@@ -2,6 +2,7 @@
 description: "Folder layout, versioning and naming conventions for this prototype (Waste Management Admin Portal)"
 applyTo: "**"
 ---
+<!-- Generated from .cursor/rules/general/file-structure-and-versioning.mdc by npm run sync-rules. Edit that file, not this one. -->
 
 # File structure and versioning
 

@@ -2,6 +2,7 @@
 description: "WCAG 2.2 AA accessibility checklist for GOV.UK pages"
 applyTo: "**/*.html,**/*.njk"
 ---
+<!-- Generated from .cursor/rules/general/accessibility.mdc by npm run sync-rules. Edit that file, not this one. -->
 
 # Accessibility
 

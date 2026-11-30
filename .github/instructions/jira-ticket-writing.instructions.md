@@ -1,6 +1,7 @@
 ---
 description: "Writing Jira ticket text (user stories, acceptance criteria, accessibility criteria, colours, design reference pages, non-GOV.UK components). Use when asked to draft or refine Jira tickets or backlog items."
 ---
+<!-- Generated from .cursor/rules/general/jira-ticket-writing.mdc by npm run sync-rules. Edit that file, not this one. -->
 
 # Writing Jira tickets
 

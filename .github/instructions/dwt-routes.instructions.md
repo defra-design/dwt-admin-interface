@@ -2,6 +2,7 @@
 description: "Route conventions for this repo's single routes.js file"
 applyTo: "app/routes.js"
 ---
+<!-- Generated from .cursor/rules/project/dwt-routes.mdc by npm run sync-rules. Edit that file, not this one. -->
 
 # DWT routes
 

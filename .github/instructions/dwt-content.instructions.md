@@ -2,6 +2,7 @@
 description: "Content design exceptions specific to this repo's existing pages"
 applyTo: "**/*.html,**/*.njk"
 ---
+<!-- Generated from .cursor/rules/project/dwt-content.mdc by npm run sync-rules. Edit that file, not this one. -->
 
 # DWT content
 

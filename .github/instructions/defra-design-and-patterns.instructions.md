@@ -2,6 +2,7 @@
 description: "Defra departmental design process and pattern sources"
 applyTo: "**"
 ---
+<!-- Generated from .cursor/rules/defra/defra-design-and-patterns.mdc by npm run sync-rules. Edit that file, not this one. -->
 
 # Defra design and patterns
 

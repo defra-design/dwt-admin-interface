@@ -2,6 +2,7 @@
 description: "GOV.UK plain English and content style conventions"
 applyTo: "**/*.html,**/*.njk"
 ---
+<!-- Generated from .cursor/rules/general/content-design.mdc by npm run sync-rules. Edit that file, not this one. -->
 
 # Content design
 
