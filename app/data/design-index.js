@@ -253,7 +253,7 @@ module.exports = [
         source: 'Prototype',
         href: '/v11/software-providers/bz6e6zajp1r2o43ha1yzx8p81p',
         linkNote: 'The success alerts show after sending credentials or removing a secret.',
-        difference: 'A MoJ success alert at the top, shown once: “Credentials sent” after the Send credentials page, or “Secret removed” after removing a secret. Otherwise the same as version 10.',
+        difference: 'A MoJ success alert at the top, shown once: “Credentials sent” after the Enter email address page, or “Secret removed” after removing a secret. Otherwise the same as version 10.',
         rationaleHref: '/versions/v11'
       },
       {
@@ -501,17 +501,8 @@ module.exports = [
         source: 'Prototype',
         href: '/v11/software-providers/create',
         linkNote: 'Enter a client name and select Generate credentials.',
-        difference: 'Send credentials: the service emails the credentials. Asks for the software provider’s email address, lists the credentials with the client secret as “[Hidden]”, and has one Send button. No copy button or warning alert.',
+        difference: 'Enter email address: the service emails the credentials. Asks only for the software provider’s email address, with a Continue button and a Cancel link. The credentials are not listed. No copy button or warning alert.',
         screenshotJourney: { steps: [{ post: '/v11/software-providers/create', form: { clientName: 'Example_Software' } }], expect: '/created' },
-        rationaleHref: '/versions/v11'
-      },
-      {
-        label: 'Version 11 (email address below)',
-        source: 'Prototype',
-        href: '/v11/software-providers/bz6e6zajp1r2o43ha1yzx8p81p',
-        linkNote: 'Select Replace secret, then add ?variant=b to the Send credentials address.',
-        difference: 'The email address field is below the credentials, next to the Send button, with a Cancel link beside the button.',
-        screenshotJourney: { steps: [{ post: '/v11/software-providers/bz6e6zajp1r2o43ha1yzx8p81p/rotate', form: {} }, { get: '/v11/software-providers/bz6e6zajp1r2o43ha1yzx8p81p/created?variant=b' }], expect: 'variant=b' },
         rationaleHref: '/versions/v11'
       },
       {
@@ -592,7 +583,7 @@ module.exports = [
   {
     id: 'check-email-address',
     name: 'Check the email address',
-    summary: 'Shown after Send credentials, to help make sure the credentials go to the right email address.',
+    summary: 'Shown after Enter email address, to help make sure the credentials go to the right email address.',
     variants: [
       {
         label: 'Version 11',

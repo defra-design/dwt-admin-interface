@@ -4468,7 +4468,7 @@ registerV10Routes()
 
 // --- Version 11 -----------------------------------------------------------
 // A copy of version 10 where the service emails the credentials. The admin user
-// enters the software provider's email address on the Send credentials page and
+// enters the software provider's email address on the Enter email address page and
 // never sees the secret. Uses the version 10 example clients
 // (data/client-credentials-v10.js), with its own session data.
 function registerV11Routes () {
@@ -4796,7 +4796,7 @@ function registerV11Routes () {
       const credential = findCredential(req, req.params.id)
       if (!credential) return res.redirect(list)
       if (!credential.pendingSecret) return res.redirect(`${list}/${credential.id}`)
-      renderSendForm(res, credential, { variant: req.query.variant === 'b' ? 'b' : undefined })
+      renderSendForm(res, credential)
     })
 
     // Nothing is emailed: the prototype has no backend, and the email address
@@ -4809,7 +4809,7 @@ function registerV11Routes () {
       const values = { email: (req.body.email || '').trim() }
       const errors = validateEmail(values.email)
       if (errors.email) {
-        return renderSendForm(res, credential, { values, errors, errorList: [{ text: errors.email, href: '#email' }], variant: req.body.variant === 'b' ? 'b' : undefined })
+        return renderSendForm(res, credential, { values, errors, errorList: [{ text: errors.email, href: '#email' }] })
       }
       // Kept only until the credentials are sent, so the confirm page can show it.
       credential.pendingEmail = values.email

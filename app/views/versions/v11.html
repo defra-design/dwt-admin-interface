@@ -53,9 +53,9 @@
           { html: '<a class="govuk-link" href="/v11/software-providers">/v11/software-providers</a>' }
         ],
         [
-          { text: "Send credentials page" },
-          { text: "The “Copy the client credentials” page is now “Send credentials”. It asks for the software provider’s email address and has one Send button. The credentials are still listed, but the client secret is “[Hidden]”. The warning alert, the Copy credentials button and the Close button are removed. The earlier copy page designs (created-panel and created-warning) are not in this version." },
-          { text: "The admin user no longer copies the secret, so it does not need to be shown, and nobody at Defra sees it." },
+          { text: "Enter email address page" },
+          { text: "The “Copy the client credentials” page is now “Enter email address”. It asks one question, the software provider’s email address, with a Continue button and a Cancel link back to the software provider page. The credentials are no longer listed, and the warning alert, the Copy credentials button and the Close button are removed. The earlier copy page designs (created-panel and created-warning) are not in this version." },
+          { text: "The admin user no longer copies the secret, so it does not need to be shown, and nobody at Defra sees it. The page only asks for the email address, so the admin user has one thing to do." },
           { html: '<a class="govuk-link" href="/v11/software-providers/create">/v11/software-providers/create</a> (then Generate credentials)' }
         ],
         [
@@ -66,21 +66,15 @@
         ],
         [
           { text: "Success alerts" },
-          { text: "After Send, the software provider page shows a MoJ success alert, “Credentials sent”, with a message for each journey: “New credentials were emailed to [client name].”, “The new secret was emailed to [client name].” or “The replacement secret was emailed to [client name].” After “Yes, remove secret”, it shows “Secret removed” and “The secret you removed no longer works.” Each alert shows once. The “New” tag on the newest secret stays." },
+          { text: "After the credentials are sent, the software provider page shows a MoJ success alert, “Credentials sent”, with a message for each journey: “New credentials were emailed to [client name].”, “The new secret was emailed to [client name].” or “The replacement secret was emailed to [client name].” After “Yes, remove secret”, it shows “Secret removed” and “The secret you removed no longer works.” Each alert shows once. The “New” tag on the newest secret stays." },
           { text: "The admin user cannot see what was sent, so the page confirms the action has been completed. Wording from the content design. The created, replaced and removed messages are still drafts." },
           { html: '<a class="govuk-link" href="/v11/software-providers/bz6e6zajp1r2o43ha1yzx8p81p">/v11/software-providers/{clientId}</a>' }
         ],
         [
-          { text: "Send credentials page, version B" },
-          { text: "A second layout for the Send credentials page. The email address field is below the credentials, next to the Send button, instead of above them. Both layouts have a Cancel link beside the button, which goes back to the software provider page without sending." },
-          { text: "The email address is the only thing the user has to do, so putting it next to the button keeps the field and the action together. Not tested." },
-          { html: '<a class="govuk-link" href="/v11/software-providers/create">/v11/software-providers/create</a> (then Generate credentials, and add <code>?variant=b</code> to the Send credentials address)' }
-        ],
-        [
           { text: "Make sure the email address is right" },
-          { text: "After Send, a page shows the software provider, the environment and the email address in a field, so the admin user can change it there. A Cancel link goes back to the software provider page. Nothing is sent until they select the button, which names the action, for example “Send external test credentials to Meridian Software Ltd”. If the address is empty or not in the correct format, the page shows the same errors as the Send credentials page. The software providers are made up, and the address is not kept." },
+          { text: "After Continue, a page shows the software provider, the environment and the email address in a field, so the admin user can change it there. A Cancel link goes back to the software provider page. Nothing is sent until they select the button, which names the action, for example “Send external test credentials to Meridian Software Ltd”. If the address is empty or not in the correct format, the page shows the same errors as the Enter email address page. The software providers are made up, and the address is not kept." },
           { text: "Idea from desk research (GOV.UK Petitions’ “Make sure this is right” page, Pension Credit’s “Is this email address correct?” page, which halved delivery failures, and DfE’s API client check page). The admin user is entering an unfamiliar address, so a second look that names the provider makes a correct-looking address for the wrong provider easier to spot. A field replaces Yes and No radios, so “No” does not leave the user stuck. Not tested." },
-          { html: '<a class="govuk-link" href="/v11/software-providers/create">/v11/software-providers/create</a> (then Generate credentials and Send)' }
+          { html: '<a class="govuk-link" href="/v11/software-providers/create">/v11/software-providers/create</a> (then Generate credentials and Continue)' }
         ],
         [
           { text: "Error alerts" },
@@ -99,7 +93,7 @@
 
     <h2 class="govuk-heading-m" id="design-rationale">Design rationale</h2>
 
-    <p class="govuk-body">The client secret is only sent by email, so the Send credentials page shows it as “[Hidden]”, in the same way as the software provider page. The other credentials stay on the page, so the admin user can check what they are sending before they send it.</p>
+    <p class="govuk-body">The client secret is only sent by email, so the software provider page shows it as “[Hidden]”. The Enter email address page does not list the credentials, because the admin user only needs to say where to send them.</p>
 
     <p class="govuk-body">The page asks one question, the email address. It is someone else’s address, so the browser does not offer to fill it in.</p>
 
