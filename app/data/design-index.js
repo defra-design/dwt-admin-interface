@@ -497,11 +497,18 @@ module.exports = [
     summary: 'Shown once, after credentials are created or a secret is rotated. Needs session data, so these links open the list.',
     variants: [
       {
+        label: 'DWTSPI-571 enter email address design',
+        source: 'Jira design',
+        href: '/jira-tickets/dwtspi-571/design-enter-email',
+        difference: 'The version 11 page with the H1 “Enter the software provider’s email address” and the client name as the caption. With JavaScript, the address is repeated under the field in inset text as the user types.',
+        rationaleHref: '/jira-tickets/dwtspi-571'
+      },
+      {
         label: 'Version 11',
         source: 'Prototype',
         href: '/v11/software-providers/create',
         linkNote: 'Enter a client name and select Generate credentials.',
-        difference: 'Enter email address: the service emails the credentials. Asks only for the software provider’s email address, with a Continue button and a Cancel link. The credentials are not listed. No copy button or warning alert.',
+        difference: 'Enter the software provider’s email address: the service emails the credentials. Asks only for the email address, with a Continue button and a Cancel link. With JavaScript, the address is repeated under the field as the user types. The credentials are not listed. No copy button or warning alert.',
         screenshotJourney: { steps: [{ post: '/v11/software-providers/create', form: { clientName: 'Example_Software' } }], expect: '/created' },
         rationaleHref: '/versions/v11'
       },
@@ -586,11 +593,18 @@ module.exports = [
     summary: 'Shown after Enter email address, to help make sure the credentials go to the right email address.',
     variants: [
       {
+        label: 'DWTSPI-571 send credentials design',
+        source: 'Jira design',
+        href: '/jira-tickets/dwtspi-571/design-send-credentials',
+        difference: 'The version 11 page for new credentials: H1 “Send credentials” and a summary list with Client name, Email address and Environment. Client name and Email address have Change links. A Send button and a Cancel link.',
+        rationaleHref: '/jira-tickets/dwtspi-571'
+      },
+      {
         label: 'Version 11',
         source: 'Prototype',
         href: '/v11/software-providers/bz6e6zajp1r2o43ha1yzx8p81p',
         linkNote: 'Select Replace secret, then send to any email address.',
-        difference: 'The software provider and environment, and the email address in a field to change if it is wrong. Nothing is sent until the user selects the button, which names the action: “Send external test credentials to Meridian Software Ltd”.',
+        difference: 'H1 “Send credentials” and a summary list with Client name, Email address and Environment. Email address has a Change link. Client name has one only when generating new credentials. A Send button and a Cancel link. Nothing is sent until the user selects Send.',
         screenshotJourney: {
           steps: [
             { post: '/v11/software-providers/bz6e6zajp1r2o43ha1yzx8p81p/rotate', form: {} },

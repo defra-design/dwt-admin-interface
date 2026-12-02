@@ -17,7 +17,7 @@
     </h1>
 
     <p class="govuk-body">
-      <span class="govuk-!-font-weight-bold">Date of last change:</span> 30 November 2026<br>
+      <span class="govuk-!-font-weight-bold">Date of last change:</span> 2 December 2026<br>
       <span class="govuk-!-font-weight-bold">User research status:</span> Not tested
     </p>
 
@@ -54,15 +54,27 @@
         ],
         [
           { text: "Enter email address page" },
-          { text: "The “Copy the client credentials” page is now “Enter email address”. It asks one question, the software provider’s email address, with a Continue button and a Cancel link back to the software provider page. The credentials are no longer listed, and the warning alert, the Copy credentials button and the Close button are removed. The earlier copy page designs (created-panel and created-warning) are not in this version." },
-          { text: "The admin user no longer copies the secret, so it does not need to be shown, and nobody at Defra sees it. The page only asks for the email address, so the admin user has one thing to do." },
+          { text: "The “Copy the client credentials” page is now “Enter the software provider’s email address”. It asks one question, the software provider’s email address, with a Continue button and a Cancel link. The client name is the caption above the heading. The credentials are no longer listed, and the warning alert, the Copy credentials button and the Close button are removed. Cancel goes to the Software providers page when generating new credentials, and to the software provider page when adding or replacing a secret. The earlier copy page designs (created-panel and created-warning) are not in this version." },
+          { text: "The admin user no longer copies the secret, so it does not need to be shown, and nobody at Defra sees it. The page only asks for the email address, so the admin user has one thing to do. Cancel goes back to where the user started the journey. Decision (DWTSPI-571)." },
           { html: '<a class="govuk-link" href="/v11/software-providers/create">/v11/software-providers/create</a> (then Generate credentials)' }
         ],
         [
           { text: "Email address" },
-          { text: "The email address uses the GOV.UK email address pattern. If it is empty or not in the correct format, the page shows an error: “Enter an email address” or “Enter an email address in the correct format, like name@example.com”. Nothing is emailed, and the address is not kept." },
-          { text: "These are the standard GOV.UK messages. The content design did not include error messages for this field. To confirm with the team." },
+          { text: "The email address uses the GOV.UK email address pattern. If it is empty or not in the correct format, the page shows an error: “Enter an email address” or “Enter an email address in the correct format, like name@example.com”. Nothing is emailed, and the address is not kept after the credentials are sent. When the user comes back to change the address, it is filled in." },
+          { text: "These are the standard GOV.UK messages. The content design did not include error messages for this field. To confirm with the team. Validation and field set-up are questions for refinement on DWTSPI-571." },
           { html: '<a class="govuk-link" href="/v11/software-providers/create">/v11/software-providers/create</a>' }
+        ],
+        [
+          { text: "Email echo" },
+          { text: "With JavaScript, the address is repeated below the field as the user types, in inset text: “An email will be sent to:” and the address in larger text. It is hidden while the field is empty. The visible echo is hidden from screen readers. A visually hidden live region announces it about one second after the user stops typing." },
+          { text: "Idea from GOV.UK Pay, to help the admin user spot a typing mistake as it happens. The announcement waits until typing stops, as the GOV.UK Character count does, so a screen reader does not read it on every key press. To test with JAWS, NVDA and VoiceOver. Not tested." },
+          { html: '<a class="govuk-link" href="/v11/software-providers/create">/v11/software-providers/create</a> (then Generate credentials)' }
+        ],
+        [
+          { text: "Credentials created on Send" },
+          { text: "New credentials are not created until the user selects Send. If the user cancels, nothing is created. The prototype makes the credentials earlier to keep the journey simple, and drops any that were never sent when the user goes back to the Software providers page." },
+          { text: "Decision (DWTSPI-571): cancelling must not leave unsent credentials in the list." },
+          { html: '<a class="govuk-link" href="/v11/software-providers">/v11/software-providers</a>' }
         ],
         [
           { text: "Success alerts" },
@@ -71,9 +83,9 @@
           { html: '<a class="govuk-link" href="/v11/software-providers/bz6e6zajp1r2o43ha1yzx8p81p">/v11/software-providers/{clientId}</a>' }
         ],
         [
-          { text: "Make sure the email address is right" },
-          { text: "After Continue, a page shows the software provider, the environment and the email address in a field, so the admin user can change it there. A Cancel link goes back to the software provider page. Nothing is sent until they select the button, which names the action, for example “Send external test credentials to Meridian Software Ltd”. If the address is empty or not in the correct format, the page shows the same errors as the Enter email address page. The software providers are made up, and the address is not kept." },
-          { text: "Idea from desk research (GOV.UK Petitions’ “Make sure this is right” page, Pension Credit’s “Is this email address correct?” page, which halved delivery failures, and DfE’s API client check page). The admin user is entering an unfamiliar address, so a second look that names the provider makes a correct-looking address for the wrong provider easier to spot. A field replaces Yes and No radios, so “No” does not leave the user stuck. Not tested." },
+          { text: "Send credentials page" },
+          { text: "After Continue, a “Send credentials” page shows a summary list: Client name, Email address and Environment (“Production” or “External test”). The client name is the caption above the heading. Email address has a Change link back to the previous page. Client name has a Change link only when generating new credentials, which opens Edit client name and returns here. A primary Send button sends the credentials. Cancel goes to the Software providers page when generating new credentials, and to the software provider page when adding or replacing a secret. Nothing is sent until the user selects Send. The software providers are made up, and the address is not kept." },
+          { text: "Idea from desk research (GOV.UK Petitions’ “Make sure this is right” page, Pension Credit’s “Is this email address correct?” page, which halved delivery failures, and DfE’s API client check page), now in the GOV.UK Check answers pattern. A second look makes a wrong address easier to spot, and Change links let the user fix it without starting again. The environment is in the table, not the heading. Environment names keep their capitals, as agreed with the content designer. Not tested." },
           { html: '<a class="govuk-link" href="/v11/software-providers/create">/v11/software-providers/create</a> (then Generate credentials and Continue)' }
         ],
         [
@@ -97,7 +109,9 @@
 
     <p class="govuk-body">The page asks one question, the email address. It is someone else’s address, so the browser does not offer to fill it in.</p>
 
-    <p class="govuk-body">Sending credentials to the wrong address is costly, so a second page asks the admin user to make sure the address is right. It names the software provider and the environment, and the address is in a field, so changing it does not need another step. We tried a domain check and an echo under the field, and removed them: the service does not store email addresses or domains, and the echo repeats what the second page already shows.</p>
+    <p class="govuk-body">Sending credentials to the wrong address is costly, so a second page, Send credentials, asks the admin user to check the details before sending, with Change links for the address and, for new credentials, the client name. We tried a domain check and removed it, because the service does not store email addresses or domains. The echo under the field, removed earlier, is back as a JavaScript enhancement, as on GOV.UK Pay. The second page still shows the address, so the journey works without JavaScript. Whether users need both is for research to decide.</p>
+
+    <p class="govuk-body">The ticket for this work is <a class="govuk-link" href="/jira-tickets/dwtspi-571">DWTSPI-571</a>.</p>
 
     <p class="govuk-body">Credentials only record a client name, so the prototype finds the software provider from the start of the client name (for example Meridian_ResourceHub_Lite is Meridian Software Ltd).</p>
 

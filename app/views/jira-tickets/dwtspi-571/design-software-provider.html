@@ -1,0 +1,70 @@
+{#
+  Design reference for DWTSPI-571: the software provider page after the credentials
+  are sent, with the success alert. A copy of
+  v11/client-credentials/software-provider-detail.html with the "New credentials"
+  message. Only the alert is new in this ticket. Links go to #.
+#}
+{% extends "layouts/jira-dwtspi-571.html" %}
+
+{% set pageName = "Meridian_Software_Test" %}
+{% set titleName = pageName %}
+{% set environment = "External test" %}
+
+{% block beforeContent %}
+  {{ govukBackLink({ text: "Back", href: "#" }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {{ mojAlert({
+      variant: "success",
+      title: "Credentials sent",
+      showTitleAsHeading: true,
+      text: "New credentials were emailed to Meridian_Software_Test.",
+      classes: "govuk-!-margin-bottom-7"
+    }) }}
+
+    <span class="govuk-caption-l">Software provider</span>
+    <div class="app-heading-with-link govuk-!-margin-bottom-8">
+      <h1 class="govuk-heading-l govuk-!-margin-bottom-0">{{ pageName }}</h1>
+      <a class="govuk-link govuk-body" href="#">Edit<span class="govuk-visually-hidden"> client name</span></a>
+    </div>
+
+    {{ govukSummaryList({
+      classes: "govuk-summary-list--no-border govuk-!-margin-bottom-8",
+      rows: [
+        { key: { text: "Client ID" }, value: { text: "7b4ll1di9l73m4lpb9iu0b4k2i" } }
+      ]
+    }) }}
+
+    <h2 class="govuk-heading-m govuk-!-margin-bottom-4">Client secrets for external test environment</h2>
+
+    <table class="govuk-table">
+      <caption class="govuk-table__caption govuk-visually-hidden">Client secrets for external test environment</caption>
+      <thead class="govuk-table__head">
+        <tr class="govuk-table__row">
+          <th scope="col" class="govuk-table__header">Generated on</th>
+          <th scope="col" class="govuk-table__header">Client secret</th>
+          <th scope="col" class="govuk-table__header">Actions</th>
+        </tr>
+      </thead>
+      <tbody class="govuk-table__body">
+        <tr class="govuk-table__row">
+          <td class="govuk-table__cell">2 December 2026 at 10:15am {{ govukTag({ text: "New", classes: "govuk-tag--green" }) }}</td>
+          <td class="govuk-table__cell">[Hidden]</td>
+          <td class="govuk-table__cell"><a class="govuk-link" href="#">Replace secret<span class="govuk-visually-hidden"> generated on 2 December 2026 at 10:15am</span></a></td>
+        </tr>
+      </tbody>
+    </table>
+
+    {{ govukButton({ text: "Add another secret", classes: "govuk-button--secondary" }) }}
+
+    <p class="govuk-body govuk-!-margin-top-9">
+      <a class="govuk-link" href="#">Delete software provider</a>
+    </p>
+
+  </div>
+</div>
+{% endblock %}

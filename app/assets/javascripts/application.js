@@ -6,7 +6,43 @@
 window.GOVUKPrototypeKit.documentReady(() => {
   initCopyFailedScenarios()
   initCopyButtons()
+  initEmailEcho()
 })
+
+// ---------------------------------------------------------------------------
+// Email echo (Enter the software provider's email address, version 11). Repeats
+// the address under the field as the user types, as GOV.UK Pay does. Without
+// JavaScript nothing shows, and the next page still checks the address.
+// The visible echo is aria-hidden. A live region announces the address once
+// the user pauses, not on every keystroke, which would be too noisy.
+// ---------------------------------------------------------------------------
+
+function initEmailEcho () {
+  document.querySelectorAll('[data-email-echo]').forEach((echo) => {
+    const input = document.getElementById(echo.getAttribute('data-email-echo'))
+    const text = echo.querySelector('[data-email-echo-text]')
+    const status = echo.parentNode.querySelector('[data-email-echo-status]')
+    if (!input || !text || !status) return
+    let timer
+
+    const update = () => {
+      const value = input.value.trim()
+      text.textContent = value
+      echo.hidden = !value
+    }
+    const announce = () => {
+      const value = input.value.trim()
+      status.textContent = value ? 'An email will be sent to: ' + value : ''
+    }
+
+    update()
+    input.addEventListener('input', () => {
+      update()
+      window.clearTimeout(timer)
+      timer = window.setTimeout(announce, 1000)
+    })
+  })
+}
 
 function flashStatus (button, message) {
   const status = button.parentNode.querySelector('.app-copy-status')

@@ -20,15 +20,19 @@ If the user, the outcome or the evidence isn't known, ask the designer rather th
 
 1. **Title**: short, action-led, describes the outcome (not the solution).
 2. **Prototype version line**: a short paragraph directly under the H1, before the button, saying which prototype version shows a clickable flow of the ticket work, linked to the page where the flow starts. For example: `<p class="govuk-body"><strong>Clickable prototype:</strong> <a class="govuk-link" href="/v5/software-providers">Version 5</a>. Select Create new credentials.</p>`. Add a short "how to reach it" sentence if the link isn't the screen itself. Use the version whose flow matches the ticket's design reference. If no version shows it (for example out-of-scope work), say "No prototype version shows this yet." Update it when a new version changes the flow. Check `app/data/design-index.js` for entry points.
-3. **Design reference button**: a secondary button under the prototype version line, "View the design reference page". Don't bury the link in a paragraph.
+3. **Design reference button**: a secondary button under the prototype version line, "View the design reference page". Don't bury the link in a paragraph. If the ticket has several design reference pages, add one button per page, each saying which page it is (for example "View the design reference page: Send credentials").
 4. **User story**
 5. **Context**: what the story covers, and the reason for the change (see below).
-6. **Components and patterns**
-7. **Colours** (if the ticket specifies colours)
-8. **Design acceptance criteria**: what the page looks like (layout, content, measurements, colours). Only what has changed (see below).
-9. **Acceptance criteria**: how it behaves (Given / When / Then).
-10. **Accessibility acceptance criteria**, then a short **How to test** list
-11. **Out of scope**
+6. **Acceptance criteria** (H2): how it behaves (Given / When / Then). Directly under Context.
+7. **Design details** (H2), with these H3s, in this order. Group the content under H4s where needed (for example one H4 per page, or "How to test"):
+   - **Components and patterns**
+   - **Colours** (if the ticket specifies colours)
+   - **Design specification**: what the page looks like (layout, content, measurements, colours). Only what has changed (see below).
+   - **Accessibility specification**, with a short **How to test** list (H4)
+8. **Questions for refinement** (H2): open questions only. Once a question is answered, move the answer into the acceptance criteria or the design details and remove it from here.
+9. **Out of scope** (H2)
+
+The ticket page terms are "Design specification" and "Accessibility specification". The criteria in them are still numbered, testable statements.
 
 Tickets don't have a separate user need for now. We'll add one, and any research evidence, once we have insights.
 
@@ -58,7 +62,7 @@ The design reference page is the source of truth for developers and testers.
 - Only include what is in scope. Remove navigation items and pages that aren't part of the ticket. Where a link must stay for the design to look right, use `#` (the one exception to the "no dead links" rule, and only on a design reference page) so nobody lands in the full prototype by accident.
 - Before handing over, check the page against the design and behavioural acceptance criteria. Fetch the rendered HTML and check the landmarks, headings, page title, `alt` text and `aria-*` attributes. Report what fails.
 
-## Design acceptance criteria
+## Design specification
 
 Describe what the page looks like. Keep these apart from the behavioural criteria below.
 
@@ -66,7 +70,7 @@ Describe what the page looks like. Keep these apart from the behavioural criteri
 - To find the changes cheaply, don't read both versions in full. Run a diff of the files instead (for example `diff -u app/views/vN-1/<path>/<page>.html app/views/vN/<path>/<page>.html`, plus the two layouts if the header, navigation or footer changed). Work from the diff lines only. Use `git diff` if the earlier version is in history rather than a folder.
 - Which version is "built"? Ask the designer if it isn't clear. Check `app/data/design-index.js` and the version pages for hints.
 - A new page has no built version, so describe the whole page.
-- If nothing on a page changed, write no design criteria for it. Say "No design changes" under that page.
+- If nothing on a page changed, write no design specification for it. Say "No design changes" under that page.
 - **Numbered** (D1, D2, ...), one visible change per criterion, a plain statement a tester can pass or fail. Group by page or area.
 - Include measurements and colours (see below) and exact content when agreed (for example the footer text).
 - Add "The page matches the design reference" as the last criterion.
@@ -75,7 +79,7 @@ Describe what the page looks like. Keep these apart from the behavioural criteri
 ## Acceptance criteria
 
 - A short **numbered** list under "On every page:" (or the relevant scope). Numbered so people can refer to "AC 4".
-- Behaviour only. Use **Given / When / Then**, for example "Given a user has entered an invalid email address, when they select Continue, then…". Anything about how the page looks belongs in the design criteria.
+- Behaviour only. Use **Given / When / Then**, for example "Given a user has entered an invalid email address, when they select Continue, then…". Anything about how the page looks belongs in the design specification.
 - Say "user", never "person".
 - One behaviour per criterion, a plain statement that a tester can pass or fail. Don't repeat "Given a user is on any page" on every line.
 - Keep it simple and concise. Say what to build, not how. Don't over-specify.
@@ -93,13 +97,13 @@ Describe what the page looks like. Keep these apart from the behavioural criteri
 
 ### Colours
 
-- Whenever a ticket specifies colour, add a **Colours** table before the design acceptance criteria: name, value (hex, or rgba and the resulting hex), source, and what it's used for.
+- Whenever a ticket specifies colour, add a **Colours** table (an H3 under Design details) before the design specification: name, value (hex, or rgba and the resulting hex), source, and what it's used for.
 - Mark the source as **GOV.UK** (in <https://design-system.service.gov.uk/styles/colour/>), **GOV.UK (earlier palette)** if the value is no longer in the current palette, or **Defra** (Defra-specific).
 - Refer to colours by name in the acceptance criteria (in `<code>`), for example `defra-green-dark`, so developers don't have to look the hex up elsewhere.
 - Names are labels for the ticket unless the Sass defines variables. Read the values from `app/assets/sass/application.scss`. Don't guess them.
 - Don't mention contrast checks or ratios. Standard design system components have already been checked.
 
-## Accessibility acceptance criteria
+## Accessibility specification
 
 Include on every ticket that changes UI. Target **WCAG 2.2 AA** and the GOV.UK Service Standard (point 5).
 
@@ -159,7 +163,9 @@ Also flag in the ticket:
 - Is the user named specifically?
 - Is the story solution-neutral, with a real benefit, and usable on its own if it went live?
 - Is Context short, with no internal design workings and no mention of research?
-- Are design criteria kept separate from Given / When / Then criteria, and written only for what changed since the built version (found by diff)?
+- Do the Acceptance criteria sit directly under Context, with Design details (Components and patterns, Colours, Design specification, Accessibility specification) after them, and Questions for refinement and Out of scope last?
+- Are answered questions moved out of Questions for refinement?
+- Is the design specification kept separate from Given / When / Then criteria, and written only for what changed since the built version (found by diff)?
 - Is every acceptance criterion numbered, short, testable by someone who didn't write it, and does it say "user" not "person"?
 - Are sizes given as composition and colours given by name, with a colours table (hex and source), and no contrast ratios?
 - Does each accessibility criterion say exactly how it's met and carry a WCAG number?

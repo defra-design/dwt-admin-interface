@@ -39,7 +39,7 @@
     {% endif %}
     <h1 class="govuk-heading-l">{{ "Edit client name" if editing else "What is the name of the software provider and package?" }}</h1>
 
-    <form method="post" action="{{ providersPath }}/{{ credential.id + '/edit' if editing else 'create' }}" novalidate>
+    <form method="post" action="{{ providersPath }}/{{ credential.id + '/edit' if editing else 'create' }}{{ '?from=confirm' if fromConfirm }}" novalidate>
 
       {{ govukInput({
         id: "clientName",
@@ -55,7 +55,7 @@
 
       <div class="govuk-button-group">
         {{ govukButton({ text: "Save" if editing else "Generate credentials" }) }}
-        <a class="govuk-link" href="{{ providersPath }}{{ '/' + credential.id if editing }}">Cancel</a>
+        <a class="govuk-link" href="{{ providersPath }}{{ ('/' + credential.id + ('/confirm-email' if fromConfirm)) if editing }}">Cancel</a>
       </div>
 
     </form>

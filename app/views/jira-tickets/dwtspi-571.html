@@ -1,0 +1,201 @@
+{% extends "layouts/prototype-hub.html" %}
+
+{% set pageName = "DWTSPI-571: Send credentials to the software provider by email" %}
+
+{% block beforeContent %}
+  {{ govukBackLink({ text: "Back to Jira tickets", href: "/jira-tickets" }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <span class="govuk-caption-l">DWTSPI-571</span>
+    <h1 class="govuk-heading-l">Send credentials to the software provider by email</h1>
+
+    <p class="govuk-body"><strong>Clickable prototype:</strong> <a class="govuk-link" href="/v11/software-providers">Version 11</a>. Select Create new credentials. For the other journeys, open a software provider, then select Add another secret or Replace.</p>
+
+    <div class="govuk-button-group">
+      {{ govukButton({
+        text: "Design reference: Enter email address",
+        href: "/jira-tickets/dwtspi-571/design-enter-email",
+        classes: "govuk-button--secondary"
+      }) }}
+      {{ govukButton({
+        text: "Design reference: Send credentials (new)",
+        href: "/jira-tickets/dwtspi-571/design-send-credentials",
+        classes: "govuk-button--secondary"
+      }) }}
+      {{ govukButton({
+        text: "Design reference: Send credentials (add or replace)",
+        href: "/jira-tickets/dwtspi-571/design-send-credentials-add",
+        classes: "govuk-button--secondary"
+      }) }}
+      {{ govukButton({
+        text: "Design reference: After sending",
+        href: "/jira-tickets/dwtspi-571/design-software-provider",
+        classes: "govuk-button--secondary"
+      }) }}
+    </div>
+
+    <h2 class="govuk-heading-m">User story</h2>
+    <p class="govuk-body"><strong>As a</strong> member of Defra staff who uses the DWT admin portal,<br><strong>I want</strong> to send new credentials to the software provider from the portal,<br><strong>so that</strong> I do not have to copy and paste secrets myself, and the secret is never shown on screen.</p>
+
+    <h2 class="govuk-heading-m">Context</h2>
+    <p class="govuk-body">This story replaces the page that shows credentials to copy. The user enters the software provider’s email address, checks the details, and sends the credentials. The portal does not keep the email address.</p>
+    <p class="govuk-body">It applies to 3 journeys: generate new credentials, add another secret and replace a secret. In each, the new pages come after the user has asked for the change.</p>
+
+    <h2 class="govuk-heading-m">Acceptance criteria</h2>
+    <ol class="govuk-list govuk-list--number">
+      <li>Given a user generates new credentials, adds another secret or replaces a secret, then they go to the Enter the software provider’s email address page. The page that shows the secret no longer exists.</li>
+      <li>Given a user selects Continue with no email address, then they see an error, “Enter an email address”, and stay on the page.</li>
+      <li>Given a user selects Continue with an address in the wrong format, then they see an error, “Enter an email address in the correct format, like name@example.com”, and stay on the page.</li>
+      <li>Given a user enters a valid email address and selects Continue, then they go to the Send credentials page, which shows that address.</li>
+      <li>Given a user selects Change next to Email address, then they go back to the Enter the software provider’s email address page with the address filled in.</li>
+      <li>Given a user is generating new credentials and selects Change next to Client name, then they can edit the name, and saving or cancelling returns them to the Send credentials page.</li>
+      <li>Given a user is generating new credentials and selects Cancel on the Enter the software provider’s email address page or the Send credentials page, then they go to the Software providers page. No credentials are created.</li>
+      <li>Given a user is adding or replacing a secret and selects Cancel on either of those pages, then they go to the software provider page they started from. Nothing changes.</li>
+      <li>Given a user is generating new credentials, then the credentials are not created until they select Send.</li>
+      <li>Given a user selects Send, then the credentials are emailed to the address shown, and the user goes to the software provider page with the success alert.</li>
+      <li>The alert shows once. It does not show if the user reloads the page.</li>
+      <li>The email address is not stored after the credentials are sent. The secret is never shown in the portal.</li>
+      <li>The page titles are “Enter the software provider’s email address - [Environment] - DWT admin portal” and “Send credentials - [Environment] - DWT admin portal”. An error page title starts with “Error: ”.</li>
+      <li>The journey works without JavaScript. Only the email echo needs it.</li>
+    </ol>
+
+    <h2 class="govuk-heading-m">Design details</h2>
+
+    <h3 class="govuk-heading-s">Components and patterns</h3>
+    {{ govukTable({
+      caption: "Components and patterns used",
+      captionClasses: "govuk-visually-hidden",
+      firstCellIsHeader: true,
+      head: [
+        { text: "Component or pattern" },
+        { text: "Source" },
+        { text: "Notes" }
+      ],
+      rows: [
+        [
+          { text: "Email address" },
+          { text: "GOV.UK Design System" },
+          { html: 'Pattern for asking for an email address. Guidance: <a class="govuk-link" href="https://design-system.service.gov.uk/patterns/email-addresses/">Email addresses</a>.' }
+        ],
+        [
+          { text: "Summary list" },
+          { text: "GOV.UK Design System" },
+          { html: 'Used as in the Check answers pattern. Guidance: <a class="govuk-link" href="https://design-system.service.gov.uk/components/summary-list/">Summary list</a>.' }
+        ],
+        [
+          { text: "Inset text" },
+          { text: "GOV.UK Design System" },
+          { html: 'Repeats the email address under the field, as GOV.UK Pay does. Needs JavaScript. Without it, nothing shows and the next page still shows the address. Guidance: <a class="govuk-link" href="https://design-system.service.gov.uk/components/inset-text/">Inset text</a>.' }
+        ],
+        [
+          { text: "Alert" },
+          { text: "MoJ Design System" },
+          { html: 'The success alert on the software provider page, already used for other messages in the portal. Guidance: <a class="govuk-link" href="https://design-patterns.service.justice.gov.uk/components/alert/">Alert</a>.' }
+        ]
+      ]
+    }) }}
+
+    <h3 class="govuk-heading-s">Design specification</h3>
+    <p class="govuk-body">The Enter the software provider’s email address page and the Send credentials page are new.</p>
+
+    <h4 class="govuk-heading-s">Enter the software provider’s email address</h4>
+    <ol class="govuk-list govuk-list--number">
+      <li>The client name is above the H1, as a caption (<code>govuk-caption-l</code>).</li>
+      <li>The H1 is “Enter the software provider’s email address”.</li>
+      <li>Below the H1 is one text input with the label “Email address” in bold (<code>govuk-label--s</code>). The input is two-thirds width.</li>
+      <li>With JavaScript, once the user types, an inset text block shows below the input. It is two-thirds width, so it lines up with the input.</li>
+      <li>The inset text has the line “An email will be sent to:” and, under it, the address in the larger body size (<code>govuk-body-l</code>).</li>
+      <li>The inset text is not shown while the input is empty.</li>
+      <li>Below the input is a primary button, “Continue”, and a link, “Cancel”.</li>
+    </ol>
+
+    <h4 class="govuk-heading-s">Send credentials</h4>
+    <ol class="govuk-list govuk-list--number" start="8">
+      <li>A back link is above the content. The client name is above the H1, as a caption.</li>
+      <li>The H1 is “Send credentials”.</li>
+      <li>Below the H1 is a summary list with 3 rows: Client name, Email address and Environment. The Environment value is “Production” or “External test”.</li>
+      <li>Email address has a “Change” link. Client name has one only when generating new credentials.</li>
+      <li>Below the summary list is a primary button, “Send”, and a link, “Cancel”.</li>
+    </ol>
+
+    <h4 class="govuk-heading-s">Software provider page, after sending</h4>
+    <ol class="govuk-list govuk-list--number" start="13">
+      <li>A success alert shows above the caption, with the title “Credentials sent”.</li>
+      <li>The alert text is “New credentials were emailed to [client name].” when generating new credentials, “The new secret was emailed to [client name].” when adding a secret, and “The replacement secret was emailed to [client name].” when replacing a secret.</li>
+      <li>The pages match the design reference.</li>
+    </ol>
+
+    <h3 class="govuk-heading-s">Accessibility specification</h3>
+    <p class="govuk-body">Meets WCAG 2.2 AA:</p>
+    <ol class="govuk-list govuk-list--number">
+      <li>The email input has a visible label, “Email address”, linked to it with <code>for</code> and <code>id</code>. It has <code>type="email"</code>, <code>autocomplete="off"</code> and no spellcheck, because it is someone else’s address (1.3.1, 3.3.2).</li>
+      <li>On an error, the error summary is at the top of the page and takes focus. It links to the input. The message is linked to the input with <code>aria-describedby</code> (3.3.1, 1.3.1).</li>
+      <li>The visible inset text echo has <code>aria-hidden="true"</code>. A visually hidden <code>role="status"</code> region with <code>aria-live="polite"</code> announces “An email will be sent to: [address]” about one second after the user stops typing, not on each key press. Focus does not move (4.1.3).</li>
+      <li>Each “Change” link has visually hidden text naming what it changes, for example “client name” (2.4.4, 1.3.1).</li>
+      <li>The summary list is marked up as a description list (<code>dl</code>), not a table (1.3.1).</li>
+      <li>The success alert uses the MoJ Alert component, with the title as a heading. The page has one H1 and the other headings follow in order (1.3.1, 2.4.6, 4.1.3).</li>
+      <li>Every page has a unique title, starting with the page name. The error title starts with “Error: ” (2.4.2).</li>
+      <li>Everything works with a keyboard, in a logical order, with the GOV.UK focus style (<code>yellow</code> background, <code>black</code> bar). At 320px wide and at 200% zoom nothing scrolls sideways and the echo stays under the input (2.1.1, 2.4.3, 2.4.7, 1.4.4, 1.4.10).</li>
+    </ol>
+
+    <h4 class="govuk-heading-s">How to test</h4>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>Run an automated check, such as axe or WAVE.</li>
+      <li>Go through each journey with only a keyboard.</li>
+      <li>Submit an empty field and check the error is announced.</li>
+      <li>Check the pages at 320px wide and at 200% zoom.</li>
+    </ul>
+
+    <h4 class="govuk-heading-s">Testing the email echo</h4>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>Check it does not announce on every key press. The GOV.UK <a class="govuk-link" href="https://design-system.service.gov.uk/components/character-count/">Character count</a> component announces when the user stops typing. The echo uses <code>aria-live="polite"</code> with a short delay after typing stops.</li>
+      <li>Test with JAWS, NVDA and VoiceOver. JAWS is the most likely to queue stale announcements. Practitioners disagree on how long the delay should be.</li>
+      <li>Check what is read when focus returns to the field.</li>
+      <li>Without JavaScript the echo does not appear, so the check on submit must work on its own.</li>
+      <li>Why it matters: the GC Notify audit (Canada) found that users without sight missed a live email preview that was not announced. The echo is announced, so testing should focus on making sure the announcements are not too noisy.</li>
+    </ul>
+
+    <h2 class="govuk-heading-m">Questions for refinement</h2>
+
+    <h3 class="govuk-heading-s">Alert wording</h3>
+    <p class="govuk-body">Is the wording final? The messages for new credentials and for replacing a secret are still drafts.</p>
+
+    <h3 class="govuk-heading-s">Email field validation</h3>
+    <p class="govuk-body">The content design has no error messages for this field. The prototype uses the standard GOV.UK messages in acceptance criteria 2 and 3. Should it do more?</p>
+
+    <h4 class="govuk-heading-s">When to validate</h4>
+    <p class="govuk-body">Check the format when the user submits, not while they type. The GOV.UK Design System says to “avoid validating the information in a field before the user has finished entering it”, because it “can cause problems, especially for users who type more slowly”. Guidance: <a class="govuk-link" href="https://design-system.service.gov.uk/patterns/validation/">Validation</a>.</p>
+
+    <h4 class="govuk-heading-s">Field set-up</h4>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>Set <code>type="email"</code> and <code>spellcheck="false"</code>, and allow pasting.</li>
+      <li>Make the field wide enough for most users to see their whole address. Aim for at least 30 characters visible, and accept up to 254 characters.</li>
+      <li>Silently remove spaces at the start and end. Pasted addresses often carry them, and they should not cause an error.</li>
+      <li>Do not use <code>autocomplete="email"</code>. GOV.UK recommends it because the address normally belongs to the user. Here the browser could fill in the member of staff’s own address. WCAG 1.3.5 only applies to information about the user, so <code>autocomplete="off"</code> is justified. This is our reading of the criterion, so check it with the accessibility lead.</li>
+      <li>Voice control: one assessor using Dragon could not dictate into a <code>type="email"</code> field. Include a voice control user in testing if possible.</li>
+    </ul>
+
+    <h3 class="govuk-heading-s">Testing the email echo</h3>
+    <p class="govuk-body">Test the echo with a screen reader, to make sure it does not interrupt the user as they type. See “Testing the email echo” under Accessibility specification.</p>
+
+    <h3 class="govuk-heading-s">After submit</h3>
+    <p class="govuk-body">What does the user see in each of these cases?</p>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>The send succeeded (confirmation).</li>
+      <li>The send failed, for example if GOV.UK Notify rejects the address.</li>
+      <li>The email bounced after sending, if we will learn about this later: what the user sees and what they need to do.</li>
+    </ul>
+
+    <h2 class="govuk-heading-m">Out of scope</h2>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>The content of the email.</li>
+      <li>Storing the email address, or checking that it belongs to the software provider.</li>
+    </ul>
+
+  </div>
+</div>
+{% endblock %}

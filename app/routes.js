@@ -4700,7 +4700,8 @@ function registerV11Routes () {
     res.render(view('client-credentials/created'), Object.assign({
       credential,
       generatedOn: formatDateTimeObj(new Date(credential.lastChanged)),
-      values: { email: '' },
+      // Kept when the user comes back from the confirm page to change it.
+      values: { email: credential.pendingEmail || '' },
       errors: {},
       errorList: []
     }, options))
@@ -4722,6 +4723,13 @@ function registerV11Routes () {
 
     // Client name, A to Z. The page marks "Client name" as sorted.
     router.get(list, (req, res) => {
+      // New credentials are not created until the user selects Send. The prototype
+      // makes them earlier to keep the journey simple, so any that were never sent
+      // (the user cancelled) are dropped here, as if they had not been created.
+      const all = credentialList(req)
+      for (let i = all.length - 1; i >= 0; i--) {
+        if (all[i].pendingAction === 'created' && all[i].pendingSecret) all.splice(i, 1)
+      }
       const credentials = ccV10.listCredentials(credentialList(req))
         .filter((c) => c.environment === env.label)
         .filter((c) => !deletedIds(req).includes(c.id))
@@ -4765,27 +4773,29 @@ function registerV11Routes () {
     router.get(`${list}/:id/edit`, (req, res) => {
       const credential = findCredential(req, req.params.id)
       if (!credential) return res.redirect(list)
-      renderClientNameForm(res, { mode: 'edit', credential, values: { clientName: credential.clientName } })
+      renderClientNameForm(res, { mode: 'edit', credential, values: { clientName: credential.clientName }, fromConfirm: req.query.from === 'confirm' })
     })
 
     router.post(`${list}/:id/edit`, (req, res) => {
       const credential = findCredential(req, req.params.id)
       if (!credential) return res.redirect(list)
+      // From the confirm page, saving goes back to it, not to the detail page.
+      const fromConfirm = req.query.from === 'confirm'
       const values = { clientName: (req.body.clientName || '').trim() }
       // The credential's own name does not count as "already exists".
       const errors = ccV10.validateClientName(values.clientName, credentialList(req), credential.id, env.label)
       if (Object.keys(errors).length) {
-        return renderClientNameForm(res, { mode: 'edit', credential, values, errors, errorList: ccV10.clientNameErrorList(errors) })
+        return renderClientNameForm(res, { mode: 'edit', credential, values, errors, errorList: ccV10.clientNameErrorList(errors), fromConfirm })
       }
       if (isDemoError(credential.clientName)) {
-        return renderClientNameForm(res, { mode: 'edit', credential, values, serviceError: 'Try again. We have not changed the client name.' })
+        return renderClientNameForm(res, { mode: 'edit', credential, values, fromConfirm, serviceError: 'Try again. We have not changed the client name.' })
       }
       // Only a real change counts as a change. lastChanged is not updated: with one
       // secret it is also the date that secret was generated, which a rename must not change.
       if (values.clientName !== credential.clientName) {
         ccV10.credentialToChange(credentialList(req), credential.id).clientName = values.clientName
       }
-      res.redirect(`${list}/${credential.id}`)
+      res.redirect(fromConfirm ? `${list}/${credential.id}/confirm-email` : `${list}/${credential.id}`)
     })
 
     // --- Send the credentials ---
@@ -4827,8 +4837,8 @@ function registerV11Routes () {
     }
 
     // --- Confirm the email address ---
-    // Shows the address in a field, as GOV.UK Petitions does, so the user can
-    // change it on the same page. Nothing is sent until they select the button.
+    // Shows the address as text. To change it, the user goes back to the
+    // previous page. Nothing is sent until they select Continue.
 
     function findPendingEmail (req, res) {
       const credential = findCredential(req, req.params.id)
@@ -4841,10 +4851,11 @@ function registerV11Routes () {
     function renderConfirmEmail (res, credential, options) {
       res.render(view('client-credentials/confirm-email'), Object.assign({
         credential,
-        provider: domainsV11.providerFor(credential.clientName),
-        values: { email: credential.pendingEmail },
-        errors: {},
-        errorList: []
+        email: credential.pendingEmail,
+        generatedOn: formatDateTimeObj(new Date(credential.lastChanged)),
+        // New credentials have no detail page to go back to yet, so Cancel goes
+        // to the list. Adding or replacing a secret goes back to the detail page.
+        cancelHref: credential.pendingAction === 'created' ? list : `${list}/${credential.id}`
       }, options))
     }
 
@@ -4854,16 +4865,10 @@ function registerV11Routes () {
       renderConfirmEmail(res, credential)
     })
 
-    // Whatever is in the field is sent, once it is a valid address.
+    // The address was already checked on the previous page, so Continue sends it.
     router.post(`${list}/:id/confirm-email`, (req, res) => {
       const credential = findPendingEmail(req, res)
       if (!credential) return
-      const values = { email: (req.body.email || '').trim() }
-      const errors = validateEmail(values.email)
-      if (errors.email) {
-        return renderConfirmEmail(res, credential, { values, errors, errorList: [{ text: errors.email, href: '#email' }] })
-      }
-      credential.pendingEmail = values.email
       send(req, res, credential)
     })
 
