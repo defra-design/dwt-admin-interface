@@ -46,16 +46,29 @@
     <p class="govuk-body">It applies to 3 journeys: generate new credentials, add another secret and replace a secret. In each, the new pages come after the user has asked for the change.</p>
 
     <h2 class="govuk-heading-m">Acceptance criteria</h2>
+    <h3 class="govuk-heading-s">Generate new credentials</h3>
     <ol class="govuk-list govuk-list--number">
-      <li>Given a user generates new credentials, adds another secret or replaces a secret, then they go to the Enter the software provider’s email address page. The page that shows the secret no longer exists.</li>
+      <li>Given a user selects Create new credentials, then they go to the “What is the name of the software provider and package?” page. This page does not change.</li>
+      <li>Given a user enters a valid client name and selects Continue, then they go to the Enter the software provider’s email address page.</li>
+      <li>Given a user selects Change next to Client name on the Send credentials page, then they go to the Edit client name page with the name filled in. Saving or cancelling returns them to the Send credentials page.</li>
+      <li>Given a user selects Cancel on the Enter the software provider’s email address page or the Send credentials page, then they go to the Software providers page. No credentials are created.</li>
+      <li>The credentials are not created until the user selects Send.</li>
+    </ol>
+
+    <h3 class="govuk-heading-s">Add another secret or replace a secret</h3>
+    <ol class="govuk-list govuk-list--number" start="6">
+      <li>Given a user selects Add another secret on a software provider page, then they go straight to the Enter the software provider’s email address page.</li>
+      <li>Given a user selects Replace and confirms on the existing confirmation page, then they go straight to the Enter the software provider’s email address page.</li>
+      <li>Given a user selects Cancel on the Enter the software provider’s email address page or the Send credentials page, then they go to the software provider page they started from. Nothing changes.</li>
+    </ol>
+
+    <h3 class="govuk-heading-s">All 3 journeys</h3>
+    <ol class="govuk-list govuk-list--number" start="9">
+      <li>The page that shows the secret to copy no longer exists.</li>
       <li>Given a user selects Continue with no email address, then they see an error, “Enter an email address”, and stay on the page.</li>
       <li>Given a user selects Continue with an address in the wrong format, then they see an error, “Enter an email address in the correct format, like name@example.com”, and stay on the page.</li>
       <li>Given a user enters a valid email address and selects Continue, then they go to the Send credentials page, which shows that address.</li>
       <li>Given a user selects Change next to Email address, then they go back to the Enter the software provider’s email address page with the address filled in.</li>
-      <li>Given a user is generating new credentials and selects Change next to Client name, then they can edit the name, and saving or cancelling returns them to the Send credentials page.</li>
-      <li>Given a user is generating new credentials and selects Cancel on the Enter the software provider’s email address page or the Send credentials page, then they go to the Software providers page. No credentials are created.</li>
-      <li>Given a user is adding or replacing a secret and selects Cancel on either of those pages, then they go to the software provider page they started from. Nothing changes.</li>
-      <li>Given a user is generating new credentials, then the credentials are not created until they select Send.</li>
       <li>Given a user selects Send, then the credentials are emailed to the address shown, and the user goes to the software provider page with the success alert.</li>
       <li>The alert shows once. It does not show if the user reloads the page.</li>
       <li>The email address is not stored after the credentials are sent. The secret is never shown in the portal.</li>
@@ -111,10 +124,13 @@
       <li>The inset text has the line “An email will be sent to:” and, under it, the address in the larger body size (<code>govuk-body-l</code>).</li>
       <li>The inset text is not shown while the input is empty.</li>
       <li>Below the input is a primary button, “Continue”, and a link, “Cancel”.</li>
+      <li>The input has <code>type="email"</code> and <code>spellcheck="false"</code>. The user can paste into it.</li>
+      <li>The input shows at least 30 characters and accepts up to 254 characters.</li>
+      <li>Spaces at the start and end of the address are removed without an error, including when the address is pasted.</li>
     </ol>
 
     <h4 class="govuk-heading-s">Send credentials</h4>
-    <ol class="govuk-list govuk-list--number" start="8">
+    <ol class="govuk-list govuk-list--number" start="11">
       <li>A back link is above the content. The client name is above the H1, as a caption.</li>
       <li>The H1 is “Send credentials”.</li>
       <li>Below the H1 is a summary list with 3 rows: Client name, Email address and Environment. The Environment value is “Production” or “External test”.</li>
@@ -123,7 +139,7 @@
     </ol>
 
     <h4 class="govuk-heading-s">Software provider page, after sending</h4>
-    <ol class="govuk-list govuk-list--number" start="13">
+    <ol class="govuk-list govuk-list--number" start="16">
       <li>A success alert shows above the caption, with the title “Credentials sent”.</li>
       <li>The alert text is “New credentials were emailed to [client name].” when generating new credentials, “The new secret was emailed to [client name].” when adding a secret, and “The replacement secret was emailed to [client name].” when replacing a secret.</li>
       <li>The pages match the design reference.</li>
@@ -132,7 +148,7 @@
     <h3 class="govuk-heading-s">Accessibility specification</h3>
     <p class="govuk-body">Meets WCAG 2.2 AA:</p>
     <ol class="govuk-list govuk-list--number">
-      <li>The email input has a visible label, “Email address”, linked to it with <code>for</code> and <code>id</code>. It has <code>type="email"</code>, <code>autocomplete="off"</code> and no spellcheck, because it is someone else’s address (1.3.1, 3.3.2).</li>
+      <li>The email input has a visible label, “Email address”, linked to it with <code>for</code> and <code>id</code>. It has <code>type="email"</code>, <code>autocomplete="off"</code> and no spellcheck, because it is someone else’s address. <code>autocomplete="email"</code> is not used, as the browser could fill in the member of staff’s own address. WCAG 1.3.5 only applies to information about the user. This is our reading of the criterion, so check it with the accessibility lead (1.3.1, 3.3.2).</li>
       <li>On an error, the error summary is at the top of the page and takes focus. It links to the input. The message is linked to the input with <code>aria-describedby</code> (3.3.1, 1.3.1).</li>
       <li>The visible inset text echo has <code>aria-hidden="true"</code>. A visually hidden <code>role="status"</code> region with <code>aria-live="polite"</code> announces “An email will be sent to: [address]” about one second after the user stops typing, not on each key press. Focus does not move (4.1.3).</li>
       <li>Each “Change” link has visually hidden text naming what it changes, for example “client name” (2.4.4, 1.3.1).</li>
@@ -148,6 +164,7 @@
       <li>Go through each journey with only a keyboard.</li>
       <li>Submit an empty field and check the error is announced.</li>
       <li>Check the pages at 320px wide and at 200% zoom.</li>
+      <li>Include a voice control user if possible. One assessor using Dragon could not dictate into a <code>type="email"</code> field.</li>
     </ul>
 
     <h4 class="govuk-heading-s">Testing the email echo</h4>
@@ -160,27 +177,6 @@
     </ul>
 
     <h2 class="govuk-heading-m">Questions for refinement</h2>
-
-    <h3 class="govuk-heading-s">Alert wording</h3>
-    <p class="govuk-body">Is the wording final? The messages for new credentials and for replacing a secret are still drafts.</p>
-
-    <h3 class="govuk-heading-s">Email field validation</h3>
-    <p class="govuk-body">The content design has no error messages for this field. The prototype uses the standard GOV.UK messages in acceptance criteria 2 and 3. Should it do more?</p>
-
-    <h4 class="govuk-heading-s">When to validate</h4>
-    <p class="govuk-body">Check the format when the user submits, not while they type. The GOV.UK Design System says to “avoid validating the information in a field before the user has finished entering it”, because it “can cause problems, especially for users who type more slowly”. Guidance: <a class="govuk-link" href="https://design-system.service.gov.uk/patterns/validation/">Validation</a>.</p>
-
-    <h4 class="govuk-heading-s">Field set-up</h4>
-    <ul class="govuk-list govuk-list--bullet">
-      <li>Set <code>type="email"</code> and <code>spellcheck="false"</code>, and allow pasting.</li>
-      <li>Make the field wide enough for most users to see their whole address. Aim for at least 30 characters visible, and accept up to 254 characters.</li>
-      <li>Silently remove spaces at the start and end. Pasted addresses often carry them, and they should not cause an error.</li>
-      <li>Do not use <code>autocomplete="email"</code>. GOV.UK recommends it because the address normally belongs to the user. Here the browser could fill in the member of staff’s own address. WCAG 1.3.5 only applies to information about the user, so <code>autocomplete="off"</code> is justified. This is our reading of the criterion, so check it with the accessibility lead.</li>
-      <li>Voice control: one assessor using Dragon could not dictate into a <code>type="email"</code> field. Include a voice control user in testing if possible.</li>
-    </ul>
-
-    <h3 class="govuk-heading-s">Testing the email echo</h3>
-    <p class="govuk-body">Test the echo with a screen reader, to make sure it does not interrupt the user as they type. See “Testing the email echo” under Accessibility specification.</p>
 
     <h3 class="govuk-heading-s">After submit</h3>
     <p class="govuk-body">What does the user see in each of these cases?</p>
