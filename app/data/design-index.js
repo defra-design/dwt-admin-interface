@@ -497,6 +497,20 @@ module.exports = [
     summary: 'Shown once, after credentials are created or a secret is rotated. Needs session data, so these links open the list.',
     variants: [
       {
+        label: 'DWTSPI-571 email address wrong format error design',
+        source: 'Jira design',
+        href: '/jira-tickets/dwtspi-571/design-enter-email-error-format',
+        difference: 'The enter email address page with an error summary and the error “Enter an email address in the correct format, like name@example.com”. The address stays in the field. Page title starts with “Error: ”.',
+        rationaleHref: '/jira-tickets/dwtspi-571'
+      },
+      {
+        label: 'DWTSPI-571 email address empty error design',
+        source: 'Jira design',
+        href: '/jira-tickets/dwtspi-571/design-enter-email-error',
+        difference: 'The enter email address page with an error summary and the error “Enter an email address”. Page title starts with “Error: ”.',
+        rationaleHref: '/jira-tickets/dwtspi-571'
+      },
+      {
         label: 'DWTSPI-571 enter email address design',
         source: 'Jira design',
         href: '/jira-tickets/dwtspi-571/design-enter-email',
@@ -507,7 +521,7 @@ module.exports = [
         label: 'Version 11',
         source: 'Prototype',
         href: '/v11/software-providers/create',
-        linkNote: 'Enter a client name and select Generate credentials.',
+        linkNote: 'Enter a client name and select Continue.',
         difference: 'Enter the software provider’s email address: the service emails the credentials. Asks only for the email address, with a Continue button and a Cancel link. With JavaScript, the address is repeated under the field as the user types. The credentials are not listed. No copy button or warning alert.',
         screenshotJourney: { steps: [{ post: '/v11/software-providers/create', form: { clientName: 'Example_Software' } }], expect: '/created' },
         rationaleHref: '/versions/v11'

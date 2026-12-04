@@ -22,6 +22,16 @@
         classes: "govuk-button--secondary"
       }) }}
       {{ govukButton({
+        text: "Design reference: Email address error (empty)",
+        href: "/jira-tickets/dwtspi-571/design-enter-email-error",
+        classes: "govuk-button--secondary"
+      }) }}
+      {{ govukButton({
+        text: "Design reference: Email address error (wrong format)",
+        href: "/jira-tickets/dwtspi-571/design-enter-email-error-format",
+        classes: "govuk-button--secondary"
+      }) }}
+      {{ govukButton({
         text: "Design reference: Send credentials (new)",
         href: "/jira-tickets/dwtspi-571/design-send-credentials",
         classes: "govuk-button--secondary"
@@ -50,30 +60,40 @@
     <ol class="govuk-list govuk-list--number">
       <li>Given a user selects Create new credentials, then they go to the “What is the name of the software provider and package?” page. This page does not change.</li>
       <li>Given a user enters a valid client name and selects Continue, then they go to the Enter the software provider’s email address page.</li>
-      <li>Given a user selects Change next to Client name on the Send credentials page, then they go to the Edit client name page with the name filled in. Saving or cancelling returns them to the Send credentials page.</li>
-      <li>Given a user selects Cancel on the Enter the software provider’s email address page or the Send credentials page, then they go to the Software providers page. No credentials are created.</li>
+      <li>Given a user selects Cancel on the Enter the software provider’s email address page (unless they came from a Change link, see criterion 22) or the Send credentials page, then they go to the Software providers page. No credentials are created.</li>
       <li>The credentials are not created until the user selects Send.</li>
     </ol>
 
     <h3 class="govuk-heading-s">Add another secret or replace a secret</h3>
-    <ol class="govuk-list govuk-list--number" start="6">
+    <ol class="govuk-list govuk-list--number" start="5">
       <li>Given a user selects Add another secret on a software provider page, then they go straight to the Enter the software provider’s email address page.</li>
       <li>Given a user selects Replace and confirms on the existing confirmation page, then they go straight to the Enter the software provider’s email address page.</li>
-      <li>Given a user selects Cancel on the Enter the software provider’s email address page or the Send credentials page, then they go to the software provider page they started from. Nothing changes.</li>
+      <li>Given a user selects Cancel on the Enter the software provider’s email address page (unless they came from a Change link, see criterion 22) or the Send credentials page, then they go to the software provider page they started from. Nothing changes.</li>
     </ol>
 
     <h3 class="govuk-heading-s">All 3 journeys</h3>
-    <ol class="govuk-list govuk-list--number" start="9">
+    <ol class="govuk-list govuk-list--number" start="8">
       <li>The page that shows the secret to copy no longer exists.</li>
-      <li>Given a user selects Continue with no email address, then they see an error, “Enter an email address”, and stay on the page.</li>
-      <li>Given a user selects Continue with an address in the wrong format, then they see an error, “Enter an email address in the correct format, like name@example.com”, and stay on the page.</li>
+      <li>Given a user selects Continue with no email address, then they see the error “Enter an email address” in the error summary and above the field, and stay on the page.</li>
+      <li>Given a user selects Continue with an address in the wrong format, for example with no @, then they see the error “Enter an email address in the correct format, like name@example.com” in the error summary and above the field, and stay on the page. The address they entered stays in the field.</li>
       <li>Given a user enters a valid email address and selects Continue, then they go to the Send credentials page, which shows that address.</li>
-      <li>Given a user selects Change next to Email address, then they go back to the Enter the software provider’s email address page with the address filled in.</li>
-      <li>Given a user selects Send, then the credentials are emailed to the address shown, and the user goes to the software provider page with the success alert.</li>
+      <li>Given a user selects Send, then the credentials are emailed to the address shown, and the user goes to the software provider page with the success alert, which names that address.</li>
       <li>The alert shows once. It does not show if the user reloads the page.</li>
-      <li>The email address is not stored after the credentials are sent. The secret is never shown in the portal.</li>
+      <li>The email address is only kept until the success alert has shown. It is not stored. The secret is never shown in the portal.</li>
       <li>The page titles are “Enter the software provider’s email address - [Environment] - DWT admin portal” and “Send credentials - [Environment] - DWT admin portal”. An error page title starts with “Error: ”.</li>
       <li>The journey works without JavaScript. Only the email echo needs it.</li>
+    </ol>
+
+    <h3 class="govuk-heading-s">Links on the Send credentials page</h3>
+    <ol class="govuk-list govuk-list--number" start="17">
+      <li>Given a user selects Change next to Client name (only shown when generating new credentials), then they go to the Edit client name page with the name filled in.</li>
+      <li>Given a user enters a valid client name on the Edit client name page and selects Save, then they go straight back to the Send credentials page, which shows the new name. They do not go through the Enter the software provider’s email address page again, and the email address they entered is kept.</li>
+      <li>Given a user reached the Edit client name page from the Change link and selects Cancel, then they go back to the Send credentials page. Nothing changes.</li>
+      <li>Given a user selects Change next to Email address, then they go to the Enter the software provider’s email address page with the address filled in.</li>
+      <li>Given a user enters a valid email address and selects Continue, then they go back to the Send credentials page, which shows the new address.</li>
+      <li>Given a user reached the Enter the software provider’s email address page from the Change link and selects Cancel, then they go back to the Send credentials page. The address shown does not change.</li>
+      <li>Given a user selects Back on the Send credentials page, then they go to the Enter the software provider’s email address page with the address filled in.</li>
+      <li>Given a user selects Cancel on the Send credentials page, then they go to the page set out in criteria 3 and 7.</li>
     </ol>
 
     <h2 class="govuk-heading-m">Design details</h2>
@@ -122,15 +142,16 @@
       <li>Below the H1 is one text input with the label “Email address” in bold (<code>govuk-label--s</code>). The input is two-thirds width.</li>
       <li>With JavaScript, once the user types, an inset text block shows below the input. It is two-thirds width, so it lines up with the input.</li>
       <li>The inset text has the line “An email will be sent to:” and, under it, the address in the larger body size (<code>govuk-body-l</code>).</li>
-      <li>The inset text is not shown while the input is empty.</li>
+      <li>The inset text is not shown while the input is empty. It still shows when the address is in the wrong format, including on the error page.</li>
       <li>Below the input is a primary button, “Continue”, and a link, “Cancel”.</li>
       <li>The input has <code>type="email"</code> and <code>spellcheck="false"</code>. The user can paste into it.</li>
       <li>The input shows at least 30 characters and accepts up to 254 characters.</li>
       <li>Spaces at the start and end of the address are removed without an error, including when the address is pasted.</li>
+      <li>On an error, the error summary is above the caption, and the error message is above the input, which has a red border. There are 2 errors: “Enter an email address” when the field is empty, and “Enter an email address in the correct format, like name@example.com” when the format is wrong. See the 2 error design references.</li>
     </ol>
 
     <h4 class="govuk-heading-s">Send credentials</h4>
-    <ol class="govuk-list govuk-list--number" start="11">
+    <ol class="govuk-list govuk-list--number" start="12">
       <li>A back link is above the content. The client name is above the H1, as a caption.</li>
       <li>The H1 is “Send credentials”.</li>
       <li>Below the H1 is a summary list with 3 rows: Client name, Email address and Environment. The Environment value is “Production” or “External test”.</li>
@@ -139,9 +160,9 @@
     </ol>
 
     <h4 class="govuk-heading-s">Software provider page, after sending</h4>
-    <ol class="govuk-list govuk-list--number" start="16">
+    <ol class="govuk-list govuk-list--number" start="17">
       <li>A success alert shows above the caption, with the title “Credentials sent”.</li>
-      <li>The alert text is “New credentials were emailed to [client name].” when generating new credentials, “The new secret was emailed to [client name].” when adding a secret, and “The replacement secret was emailed to [client name].” when replacing a secret.</li>
+      <li>The alert text is “New credentials were emailed to [email address].” when generating new credentials, “The new secret was emailed to [email address].” when adding a secret, and “The replacement secret was emailed to [email address].” when replacing a secret.</li>
       <li>The pages match the design reference.</li>
     </ol>
 

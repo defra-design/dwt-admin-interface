@@ -13,11 +13,10 @@
     <span class="govuk-caption-l">Waste Management Admin Portal prototype</span>
     <h1 class="govuk-heading-l">
       Version 11
-      {{ govukTag({ text: "Latest version", classes: "govuk-tag--blue govuk-!-margin-left-1" }) }}
     </h1>
 
     <p class="govuk-body">
-      <span class="govuk-!-font-weight-bold">Date of last change:</span> 2 December 2026<br>
+      <span class="govuk-!-font-weight-bold">Date of last change:</span> 4 December 2026<br>
       <span class="govuk-!-font-weight-bold">User research status:</span> Not tested
     </p>
 
@@ -56,7 +55,7 @@
           { text: "Enter email address page" },
           { text: "The “Copy the client credentials” page is now “Enter the software provider’s email address”. It asks one question, the software provider’s email address, with a Continue button and a Cancel link. The client name is the caption above the heading. The credentials are no longer listed, and the warning alert, the Copy credentials button and the Close button are removed. Cancel goes to the Software providers page when generating new credentials, and to the software provider page when adding or replacing a secret. The earlier copy page designs (created-panel and created-warning) are not in this version." },
           { text: "The admin user no longer copies the secret, so it does not need to be shown, and nobody at Defra sees it. The page only asks for the email address, so the admin user has one thing to do. Cancel goes back to where the user started the journey. Decision (DWTSPI-571)." },
-          { html: '<a class="govuk-link" href="/v11/software-providers/create">/v11/software-providers/create</a> (then Generate credentials)' }
+          { html: '<a class="govuk-link" href="/v11/software-providers/create">/v11/software-providers/create</a> (then Continue)' }
         ],
         [
           { text: "Email address" },
@@ -68,7 +67,7 @@
           { text: "Email echo" },
           { text: "With JavaScript, the address is repeated below the field as the user types, in inset text: “An email will be sent to:” and the address in larger text. It is hidden while the field is empty. The visible echo is hidden from screen readers. A visually hidden live region announces it about one second after the user stops typing." },
           { text: "Idea from GOV.UK Pay, to help the admin user spot a typing mistake as it happens. The announcement waits until typing stops, as the GOV.UK Character count does, so a screen reader does not read it on every key press. To test with JAWS, NVDA and VoiceOver. Not tested." },
-          { html: '<a class="govuk-link" href="/v11/software-providers/create">/v11/software-providers/create</a> (then Generate credentials)' }
+          { html: '<a class="govuk-link" href="/v11/software-providers/create">/v11/software-providers/create</a> (then Continue)' }
         ],
         [
           { text: "Credentials created on Send" },
@@ -78,15 +77,15 @@
         ],
         [
           { text: "Success alerts" },
-          { text: "After the credentials are sent, the software provider page shows a MoJ success alert, “Credentials sent”, with a message for each journey: “New credentials were emailed to [client name].”, “The new secret was emailed to [client name].” or “The replacement secret was emailed to [client name].” After “Yes, remove secret”, it shows “Secret removed” and “The secret you removed no longer works.” Each alert shows once. The “New” tag on the newest secret stays." },
-          { text: "The admin user cannot see what was sent, so the page confirms the action has been completed. Wording from the content design. The created, replaced and removed messages are still drafts." },
+          { text: "After the credentials are sent, the software provider page shows a MoJ success alert, “Credentials sent”, with a message for each journey: “New credentials were emailed to [email address].”, “The new secret was emailed to [email address].” or “The replacement secret was emailed to [email address].” After “Yes, remove secret”, it shows “Secret removed” and “The secret you removed no longer works.” Each alert shows once. The “New” tag on the newest secret stays." },
+          { text: "The admin user cannot see what was sent, so the page confirms the action has been completed and names the address the email went to, as set out in DWTSPI-571. Wording from the content design. The created, replaced and removed messages are still drafts." },
           { html: '<a class="govuk-link" href="/v11/software-providers/bz6e6zajp1r2o43ha1yzx8p81p">/v11/software-providers/{clientId}</a>' }
         ],
         [
           { text: "Send credentials page" },
-          { text: "After Continue, a “Send credentials” page shows a summary list: Client name, Email address and Environment (“Production” or “External test”). The client name is the caption above the heading. Email address has a Change link back to the previous page. Client name has a Change link only when generating new credentials, which opens Edit client name and returns here. A primary Send button sends the credentials. Cancel goes to the Software providers page when generating new credentials, and to the software provider page when adding or replacing a secret. Nothing is sent until the user selects Send. The software providers are made up, and the address is not kept." },
+          { text: "After Continue, a “Send credentials” page shows a summary list: Client name, Email address and Environment (“Production” or “External test”). The client name is the caption above the heading. Email address has a Change link back to the previous page. Client name has a Change link only when generating new credentials, which opens Edit client name and returns here. From either Change link, Cancel also returns here. A primary Send button sends the credentials. Cancel goes to the Software providers page when generating new credentials, and to the software provider page when adding or replacing a secret. Nothing is sent until the user selects Send. The software providers are made up, and the address is not kept." },
           { text: "Idea from desk research (GOV.UK Petitions’ “Make sure this is right” page, Pension Credit’s “Is this email address correct?” page, which halved delivery failures, and DfE’s API client check page), now in the GOV.UK Check answers pattern. A second look makes a wrong address easier to spot, and Change links let the user fix it without starting again. The environment is in the table, not the heading. Environment names keep their capitals, as agreed with the content designer. Not tested." },
-          { html: '<a class="govuk-link" href="/v11/software-providers/create">/v11/software-providers/create</a> (then Generate credentials and Continue)' }
+          { html: '<a class="govuk-link" href="/v11/software-providers/create">/v11/software-providers/create</a> (then Continue twice)' }
         ],
         [
           { text: "Error alerts" },
