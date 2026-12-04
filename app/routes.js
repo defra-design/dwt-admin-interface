@@ -5198,9 +5198,9 @@ function registerV12Routes () {
   // The success alert shown once on the software provider page after sending,
   // for each journey. Wording from the content design (some of it is still a draft).
   const SENT_MESSAGES = {
-    created: (name) => `New credentials were emailed to ${name}.`,
-    added: (name) => `The new secret was emailed to ${name}.`,
-    rotated: (name) => `The replacement secret was emailed to ${name}.`
+    created: (email) => `New credentials were emailed to ${email}.`,
+    added: (email) => `The new secret was emailed to ${email}.`,
+    rotated: (email) => `The replacement secret was emailed to ${email}.`
   }
 
   // Standard GOV.UK email address messages. Only checks the shape of the address.
@@ -5216,6 +5216,7 @@ function registerV12Routes () {
     res.render(view('client-credentials/created'), Object.assign({
       credential,
       generatedOn: formatDateTimeObj(new Date(credential.lastChanged)),
+      fromConfirm: false,
       // Kept when the user comes back from the confirm page to change it.
       values: { email: credential.pendingEmail || '' },
       errors: {},
@@ -5322,7 +5323,8 @@ function registerV12Routes () {
       const credential = findCredential(req, req.params.id)
       if (!credential) return res.redirect(list)
       if (!credential.pendingSecret) return res.redirect(`${list}/${credential.id}`)
-      renderSendForm(res, credential)
+      // From the Change link on the confirm page, Cancel goes back to it.
+      renderSendForm(res, credential, { fromConfirm: req.query.from === 'confirm' && Boolean(credential.pendingEmail) })
     })
 
     // Nothing is emailed: the prototype has no backend, and the email address
@@ -5335,7 +5337,7 @@ function registerV12Routes () {
       const values = { email: (req.body.email || '').trim() }
       const errors = validateEmail(values.email)
       if (errors.email) {
-        return renderSendForm(res, credential, { values, errors, errorList: [{ text: errors.email, href: '#email' }] })
+        return renderSendForm(res, credential, { values, errors, errorList: [{ text: errors.email, href: '#email' }], fromConfirm: req.query.from === 'confirm' && Boolean(credential.pendingEmail) })
       }
       // Kept only until the credentials are sent, so the confirm page can show it.
       credential.pendingEmail = values.email
@@ -5347,7 +5349,7 @@ function registerV12Routes () {
       // The history records it when it was generated, so it matches the table of secrets.
       const eventTypes = { created: 'credentials-generated', added: 'secret-added', rotated: 'secret-replaced' }
       audit.record(credential, { type: eventTypes[credential.pendingAction] || eventTypes.created, at: credential.lastChanged, sentTo: credential.pendingEmail })
-      credential.successAlert = { title: 'Credentials sent', text: message(credential.clientName) }
+      credential.successAlert = { title: 'Credentials sent', text: message(credential.pendingEmail) }
       delete credential.pendingSecret
       delete credential.pendingAction
       delete credential.pendingEmail

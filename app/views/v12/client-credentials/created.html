@@ -7,7 +7,8 @@
 
   - One question, the email address, with the GOV.UK email address pattern.
     It is someone else's address, so the browser does not fill it in.
-  - One button, "Continue", with a Cancel link.
+  - One button, "Continue", with a Cancel link. From the Change link on the
+    Send credentials page, Cancel goes back to that page.
 #}
 {% extends "layouts/v12.html" %}
 
@@ -26,7 +27,7 @@
     <span class="govuk-caption-l">{{ credential.clientName }}</span>
     <h1 class="govuk-heading-l">Enter the software provider’s email address</h1>
 
-    <form method="post" action="{{ providersPath }}/{{ credential.id }}/created" novalidate>
+    <form method="post" action="{{ providersPath }}/{{ credential.id }}/created{{ '?from=confirm' if fromConfirm }}" novalidate>
 
       {# Shown only with JavaScript (see initEmailEcho in application.js). The
          visible echo is hidden from screen readers. The visually hidden live
@@ -54,8 +55,12 @@
 
       <div class="govuk-button-group govuk-!-margin-top-8">
         {{ govukButton({ text: "Continue", preventDoubleClick: true }) }}
-        {# New credentials are not created until Send, so Cancel goes to the list. Adding or replacing a secret goes back to where the user started. #}
-        <a class="govuk-link" href="{{ providersPath }}{{ '' if credential.pendingAction == 'created' else '/' + credential.id }}">Cancel</a>
+        {# From the Change link on Send credentials, Cancel goes back there. Otherwise, new credentials are not created until Send, so Cancel goes to the list. Adding or replacing a secret goes back to where the user started. #}
+        {% if fromConfirm %}
+          <a class="govuk-link" href="{{ providersPath }}/{{ credential.id }}/confirm-email">Cancel</a>
+        {% else %}
+          <a class="govuk-link" href="{{ providersPath }}{{ '' if credential.pendingAction == 'created' else '/' + credential.id }}">Cancel</a>
+        {% endif %}
       </div>
 
     </form>

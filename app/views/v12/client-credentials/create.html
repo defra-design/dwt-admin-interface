@@ -54,7 +54,7 @@
       }) }}
 
       <div class="govuk-button-group">
-        {{ govukButton({ text: "Save" if editing else "Generate credentials" }) }}
+        {{ govukButton({ text: "Save" if editing else "Continue" }) }}
         <a class="govuk-link" href="{{ providersPath }}{{ ('/' + credential.id + ('/confirm-email' if fromConfirm)) if editing }}">Cancel</a>
       </div>
 

@@ -55,6 +55,12 @@
           { html: '<a class="govuk-link" href="/v12/software-providers">/v12/software-providers</a>' }
         ],
         [
+          { text: "Fixes from version 11" },
+          { text: "The same fixes as version 11. The success alert names the email address the credentials were sent to, for example “New credentials were emailed to name@example.com.”, and the same for adding or replacing a secret. The button on the client name page is “Continue”. From the Change link on Send credentials, Cancel on the email address page goes back to Send credentials, including after an error." },
+          { text: "To match the DWTSPI-571 design spec." },
+          { html: '<a class="govuk-link" href="/v12/software-providers/create">/v12/software-providers/create</a>' }
+        ],
+        [
           { text: "History section" },
           { text: "A History section under the client secrets, before Delete software provider. It uses the DWP timeline from DWP Frontend, newest first. Each event shows the date and time first, then the title, then who did it on its own line, then a short description. The events are: Credentials generated, Secret added, Secret replaced, Secret removed and Email not delivered. The page says the history cannot be changed or deleted." },
           { text: "The first try used the MoJ timeline, as in the software provider page concept. The DWP timeline was updated in 2024 and puts the date first, so the order of events is clearer, with a marker for the end of the timeline. On the MoJ timeline, the name and role made the title line too long. The MoJ guidance asks for a short title, the date and time, and who made the update." },
