@@ -249,6 +249,20 @@ module.exports = [
         rationaleHref: '/as-built'
       },
       {
+        label: 'Version 12',
+        source: 'Prototype',
+        href: '/v12/software-providers/production/b3w1pi9973iam238o0y7y75zoh',
+        difference: 'A History section under the secrets, using the DWP timeline, with the environment tag by its heading: what happened to the client’s credentials, who or what did it, when, and a tag and reason if it failed or the outcome is unknown. No Edit link for the client name.',
+        rationaleHref: '/versions/v12'
+      },
+      {
+        label: 'Version 12 (all history examples)',
+        source: 'Prototype',
+        href: '/v12/software-providers/example',
+        difference: 'A demo page with every kind of history event: before and after emailing, before and after roles, failed, outcome unknown and a system event.',
+        rationaleHref: '/versions/v12'
+      },
+      {
         label: 'Version 11',
         source: 'Prototype',
         href: '/v11/software-providers/bz6e6zajp1r2o43ha1yzx8p81p',

@@ -1,0 +1,42 @@
+{% extends "layouts/prototype-hub.html" %}
+
+{% set pageName = "DWTSPI-596: Show the history of a client’s credentials" %}
+
+{% block beforeContent %}
+  {{ govukBackLink({ text: "Back to Jira tickets", href: "/jira-tickets" }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <span class="govuk-caption-l">DWTSPI-596</span>
+    <h1 class="govuk-heading-l">Show the history of a client’s credentials</h1>
+
+    <p class="govuk-body"><strong>Clickable prototype:</strong> <a class="govuk-link" href="/v12/software-providers/example">Version 12, every kind of history event</a>. The History section is under the client secrets.</p>
+
+    <p class="govuk-body">Draft. The rest of the ticket will be written once the content is agreed.</p>
+
+    <h2 class="govuk-heading-m">Questions for refinement</h2>
+
+    <h3 class="govuk-heading-s">For the content designer</h3>
+    <ol class="govuk-list govuk-list--number">
+      <li>Time format. The secrets table and the history show “midday” and “midnight”, as the GOV.UK style guide says, and the history otherwise shows times like “9:05am”. For an internal user checking what happened and when, “midday” may not look precise enough. Should we show times like “12:00pm” or “12:00” (24-hour clock) instead, in the history and in the secrets table? This is a hypothesis, not a research finding.</li>
+      <li>Events from before the service could email credentials. The credentials were shown on screen to copy, and we do not know how they were sent to the software provider. What should these events say? The prototype has placeholder text.</li>
+      <li>Reasons for failed events and events with an unknown outcome. The prototype has placeholders based on DWTSPI-490 and the service error alerts, for example “The request timed out. We have not added a secret.” and “The request timed out. We do not know if the secret was removed.” How should these be worded, without passive language?</li>
+      <li>Tags. Events that worked have no tag. Failed events have a “Failed” tag and others an “Outcome unknown” tag. Are these the right words?</li>
+      <li>Event titles: “Credentials generated”, “Secret added”, “Secret replaced”, “Secret removed” and “Email not delivered”. Are these the right words, and do they match the rest of the service?</li>
+      <li>GOV.UK Notify event. What should “Email not delivered” say, and should it say why, for example that the address does not exist?</li>
+      <li>Who did it. The prototype shows “by Priya Nair (Service team member)” once roles exist, and “by GOV.UK Notify” for system events. Is this the right format?</li>
+      <li>Emailed events say “Emailed to” and the address. Is this the right wording, if the service keeps the address?</li>
+      <li>The text under the History heading: “Changes to this client are recorded here, newest first. They cannot be changed or deleted.” Is this needed, and is it right?</li>
+    </ol>
+
+    <h3 class="govuk-heading-s">For the developers</h3>
+    <ol class="govuk-list govuk-list--number">
+      <li>The History section uses the DWP timeline from DWP Frontend (<code>@dwp/dwp-frontend</code>), but not its <code>dwpTimeline</code> macro. The macro only takes plain text for the event title, and the “Failed” and “Outcome unknown” tags need to be in the title heading. The prototype writes out the same HTML as the macro, with the DWP classes and a GOV.UK tag inside the heading. Can the service do the same, or extend the macro? Guidance: <a class="govuk-link" href="https://design-system.dwp.gov.uk/components/timeline">DWP timeline</a>.</li>
+    </ol>
+
+  </div>
+</div>
+{% endblock %}

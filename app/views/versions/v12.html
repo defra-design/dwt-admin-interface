@@ -1,0 +1,146 @@
+{% extends "layouts/prototype-hub.html" %}
+
+{% set pageName = "Version 12" %}
+
+{% block beforeContent %}
+  {{ govukBackLink({ text: "Back", href: "/design-and-build" }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <span class="govuk-caption-l">Waste Management Admin Portal prototype</span>
+    <h1 class="govuk-heading-l">
+      Version 12
+      {{ govukTag({ text: "Latest version", classes: "govuk-tag--blue govuk-!-margin-left-1" }) }}
+    </h1>
+
+    <p class="govuk-body">
+      <span class="govuk-!-font-weight-bold">Date of last change:</span> 4 December 2026<br>
+      <span class="govuk-!-font-weight-bold">User research status:</span> Not tested
+    </p>
+
+    <div>
+      {{ govukButton({
+        html: 'View prototype<span class="govuk-visually-hidden"> for version 12</span>',
+        href: "/v12/software-providers",
+        classes: "govuk-button--secondary"
+      }) }}
+    </div>
+
+    <p class="govuk-body"><a class="govuk-link" href="/v12/software-providers/example">See every kind of history event on one page</a> (demo, not part of the journey).</p>
+
+  </div>
+</div>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+
+    {{ govukTable({
+      caption: "Changes in this version",
+      captionClasses: "govuk-table__caption--m",
+      firstCellIsHeader: true,
+      head: [
+        { text: "Area" },
+        { text: "Change" },
+        { text: "Reason for change" },
+        { text: "URLs" }
+      ],
+      rows: [
+        [
+          { text: "Scope" },
+          { text: "A copy of version 11. Only the software provider page changes." },
+          { text: "Audit information: the team needs a case history of what happens to a client’s credentials." },
+          { html: '<a class="govuk-link" href="/v12/software-providers">/v12/software-providers</a>' }
+        ],
+        [
+          { text: "History section" },
+          { text: "A History section under the client secrets, before Delete software provider. It uses the DWP timeline from DWP Frontend, newest first. Each event shows the date and time first, then the title, then who did it on its own line, then a short description. The events are: Credentials generated, Secret added, Secret replaced, Secret removed and Email not delivered. The page says the history cannot be changed or deleted." },
+          { text: "The first try used the MoJ timeline, as in the software provider page concept. The DWP timeline was updated in 2024 and puts the date first, so the order of events is clearer, with a marker for the end of the timeline. On the MoJ timeline, the name and role made the title line too long. The MoJ guidance asks for a short title, the date and time, and who made the update." },
+          { html: '<a class="govuk-link" href="/v12/software-providers/example">/v12/software-providers/example</a>' }
+        ],
+        [
+          { text: "Environment tag" },
+          { text: "The History heading has the same environment tag as the header: teal “External test” or purple “Production”. The event titles do not name the environment. Each environment only shows its own client’s events." },
+          { text: "Decision: so nobody reads the history as the history of the whole software provider. The tag is a familiar element from the header, and putting it once by the heading avoids repeating it in every event." },
+          { html: '<a class="govuk-link" href="/v12/software-providers/example">/v12/software-providers/example</a>' }
+        ],
+        [
+          { text: "Before and after emailing" },
+          { text: "In this prototype the service can email credentials from 3 December 2026 (a made-up date). Events from before then have placeholder text saying the credentials were shown to copy, and we do not know how they were sent. Events from then on say “Emailed to” and the address." },
+          { text: "Most clients were set up before the service could email credentials. The content designer will write the final text. Whether the service keeps the email address is still to decide." },
+          { html: '<a class="govuk-link" href="/v12/software-providers/example">/v12/software-providers/example</a>' }
+        ],
+        [
+          { text: "Outcome and reason" },
+          { text: "Events that worked have no tag. A failed event has a red “Failed” tag and one we do not know about has a yellow “Outcome unknown” tag, after the title, in the same heading. The reason is the description. The reasons are placeholders based on the timed-out request cases in DWTSPI-490 and the version 11 error alerts, for example “The request timed out. We have not added a secret.”" },
+          { text: "The audit data records success, failure or unknown. Most events should work, so only the exceptions are marked, as the GOV.UK tag guidance suggests for showing one or two statuses. The tag is about the event, so it sits with the title, for sighted users and for screen readers, which read it as part of the heading. The DWP macro only takes text for the title, so the page writes out the same markup with the DWP classes. No published design system shows tags in a timeline, so this needs testing. The content designer will write the reasons (DWTSPI-596)." },
+          { html: '<a class="govuk-link" href="/v12/software-providers/example">/v12/software-providers/example</a>' }
+        ],
+        [
+          { text: "Role" },
+          { text: "In this prototype, roles exist from 4 December 2026 (a made-up date). Events from then on show the role after the name, for example “by Priya Nair (Service team member)”. Older events have no role." },
+          { text: "Roles do not exist yet, but the audit data will include them. This shows what the history looks like with events from before and after." },
+          { html: '<a class="govuk-link" href="/v12/software-providers/example">/v12/software-providers/example</a>' }
+        ],
+        [
+          { text: "System event" },
+          { text: "An “Email not delivered” event by GOV.UK Notify, with a Failed tag and placeholder text. System events have the name of the system in place of a person, and no role." },
+          { text: "The MoJ guidance says the byline can be a system, for example “by NDelius”. The service will send emails with GOV.UK Notify. Whether it records failed emails in the history is to check with the developers." },
+          { html: '<a class="govuk-link" href="/v12/software-providers/example">/v12/software-providers/example</a>' }
+        ],
+        [
+          { text: "Client name" },
+          { text: "No Edit link next to the client name, and no “Client name changed” events." },
+          { text: "Changing the client name is not built yet." },
+          { html: '<a class="govuk-link" href="/v12/software-providers">/v12/software-providers</a>' }
+        ],
+        [
+          { text: "All examples page" },
+          { text: "A demo page, Example_Software, with every kind of event: before and after emailing, before and after roles, a failed event, an event with an unknown outcome and a system event. It is not in the Software providers list, and its links go back to the list." },
+          { text: "So the team can review every case on one page." },
+          { html: '<a class="govuk-link" href="/v12/software-providers/example">/v12/software-providers/example</a>' }
+        ],
+        [
+          { text: "Example histories" },
+          { text: "Meridian_ResourceHub_Enterprise: credentials generated and emailed. Kerbside_Collect_Test: credentials generated before emailing. Meridian_ResourceHub_Lite: generated before, a second secret emailed after. Meridian_Software: replaced before and after. Wastebase_Manager_Live (Production): the older secret removed, then a replacement that failed. Recyclo_Resource_Manager: a removal with an unknown outcome. Other clients have a short history made from their secret dates. Some of these clients’ secret dates are later than in version 11, to match." },
+          { text: "Shows each case the team asked to see. The names and addresses are made up." },
+          { html: '<a class="govuk-link" href="/v12/software-providers">/v12/software-providers</a>' }
+        ],
+        [
+          { text: "Actions in the session" },
+          { text: "Generating credentials, adding or replacing a secret (when it is sent) and removing a secret each add an event for the signed-in user, Priya Nair, Service team member. The time of a sent secret is when it was generated, so it matches the table of secrets." },
+          { text: "So the history can be tried in research, not just read." },
+          { html: '<a class="govuk-link" href="/v12/software-providers/create">/v12/software-providers/create</a>' }
+        ]
+      ]
+    }) }}
+
+  </div>
+</div>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h2 class="govuk-heading-m" id="design-rationale">Design rationale</h2>
+
+    <p class="govuk-body">The MoJ timeline is already in the prototype (version 3 and the software provider page concept), so it was the first pattern we tried. We changed to the DWP timeline, which DWP updated in 2024 after reviewing six timelines. It puts the date first, gives the byline its own line and marks the end of the timeline. It is added to the prototype as the DWP Frontend plugin. The page uses its markup and classes, not its macro, so the tag can go in the title.</p>
+
+    <p class="govuk-body">The History section is below the secrets because the secrets are what the user comes for. It is above Delete software provider, which stays last.</p>
+
+    <p class="govuk-body">We looked for timelines with status tags in the GOV.UK Design System backlog and in the MoJ, DWP and HMRC design systems. None show tags in a timeline. The MoJ timeline lets an item hold other HTML, and DWP chose to allow only a description and one link. The GOV.UK tag guidance says one status can be enough when no tag means the usual case, which is why successful events have no tag.</p>
+
+    <p class="govuk-body">Open questions: the placeholder text, whether to show the email address, the wording of the tags, and whether the page needs paging once a client has many events.</p>
+
+    <p class="govuk-body">Questions for the content designer, including the time format, are on <a class="govuk-link" href="/jira-tickets/dwtspi-596">DWTSPI-596</a>.</p>
+
+    <p class="govuk-body">Other design decisions are the same as in
+      <a class="govuk-link" href="/versions/v11#design-rationale">version 11</a>.</p>
+
+    <p class="govuk-body">This version has its own session data. Credentials created in this version are not
+      shown in version 11, and the other way round. Clear prototype data between research sessions.</p>
+
+  </div>
+</div>
+{% endblock %}

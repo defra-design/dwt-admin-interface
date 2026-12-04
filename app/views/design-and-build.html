@@ -14,8 +14,38 @@
     <div class="govuk-summary-card">
       <div class="govuk-summary-card__title-wrapper">
         <h3 class="govuk-summary-card__title govuk-!-font-size-24">
-          Credentials sent by email
+          History on the software provider page
           {{ govukTag({ text: "Latest version", classes: "govuk-tag--blue govuk-!-margin-left-1" }) }}
+        </h3>
+      </div>
+      <div class="govuk-summary-card__content">
+        <div>
+          {{ govukButton({
+            html: 'View prototype<span class="govuk-visually-hidden"> for version 12</span>',
+            href: "/v12/software-providers",
+            classes: "govuk-button--secondary"
+          }) }}
+        </div>
+
+        <p class="govuk-body-s govuk-!-font-weight-bold govuk-!-margin-bottom-1">Version 12</p>
+        <p class="govuk-body-s">Version 11 with a History section on the software provider page. It uses the DWP timeline to show what happened to the client’s credentials in that environment, who did it, when, and whether it worked. Examples show events from before and after the service could email credentials.</p>
+
+        <p class="govuk-body-s">
+          <span class="govuk-!-font-weight-bold">Date of last change:</span> 4 December 2026<br>
+          <span class="govuk-!-font-weight-bold">User research status:</span> Not tested
+        </p>
+
+        <ul class="govuk-list govuk-list--bullet govuk-body-s">
+          <li><a class="govuk-link" href="/versions/v12">Changes and design rationale for version 12</a></li>
+          <li><a class="govuk-link" href="/v12/software-providers/example">Every kind of history event on one page</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="govuk-summary-card">
+      <div class="govuk-summary-card__title-wrapper">
+        <h3 class="govuk-summary-card__title govuk-!-font-size-24">
+          Credentials sent by email
         </h3>
       </div>
       <div class="govuk-summary-card__content">
