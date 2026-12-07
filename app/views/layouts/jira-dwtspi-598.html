@@ -14,7 +14,7 @@
 {% endblock %}
 
 {# Wider page container (1100px), as in layouts/v13.html. #}
-{% set bodyClasses = "app-width-wide" %}
+{% set bodyClasses = "app-width-wide app-full-height" %}
 
 {% block govukHeader %}
   {% set onProduction = environment === "Production" %}
@@ -22,16 +22,18 @@
      second one would give the page two banner landmarks. #}
   <div class="app-defra-header app-defra-header--service app-defra-header--v5{% if hideNavigation %} app-defra-header--green-line{% endif %}">
     <div class="govuk-width-container">
-      <div class="app-defra-header__inner app-defra-header__inner--environment">
+      <div class="app-defra-header__inner app-defra-header__inner--centred">
         <a href="#" class="app-defra-header__link">
           {# Crest is decorative; the visible name is in the SVG. Hidden text
              is the accessible name of the link. #}
           <img src="/public/images/defra-logo.svg" alt="" role="presentation" class="app-defra-header__logo" width="86" height="45">
           <span class="govuk-visually-hidden">Department for Environment, Food and Rural Affairs</span>
         </a>
-        <a href="#" class="app-defra-header__service-name">DWT admin portal</a>
-        <div class="app-defra-header__environment">
-          {{ govukTag({ text: environment, classes: "govuk-tag--purple" if onProduction else "govuk-tag--teal" }) }}
+        <div class="app-defra-header__title">
+          <a href="#" class="app-defra-header__service-name">DWT admin portal</a>
+          <div class="app-defra-header__environment">
+            {{ govukTag({ text: environment, classes: "govuk-tag--purple" if onProduction else "govuk-tag--teal" }) }}
+          </div>
         </div>
       </div>
     </div>

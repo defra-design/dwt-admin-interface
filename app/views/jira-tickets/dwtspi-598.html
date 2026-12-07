@@ -57,6 +57,16 @@
           { html: 'The environment tag in the header, as built for DWTSPI-517. No change to the tag itself. Guidance: <a class="govuk-link" href="https://design-system.service.gov.uk/components/tag/">Tag</a>.' }
         ],
         [
+          { text: "<code>app-defra-header__title</code>" | safe },
+          { text: "Bespoke" },
+          { text: "Groups the service name and the environment tag so they can be centred in the header. No GOV.UK or Defra class centres a group in the header. Large screens only: on small screens the header stacks and stays left aligned." }
+        ],
+        [
+          { text: "<code>app-full-height</code>" | safe },
+          { text: "Bespoke" },
+          { text: "Makes the page at least as tall as the window, so the footer is at the bottom of the window on a short page. No GOV.UK or Defra class does this." }
+        ],
+        [
           { text: "<code>app-defra-header--green-line</code>" | safe },
           { text: "Bespoke" },
           { text: "Adds a green line along the bottom of the header, on a page with no navigation. As built for DWTSPI-532. No change." }
@@ -90,16 +100,18 @@
 
     <h4 class="govuk-heading-s">No access page (new page)</h4>
     <ul class="govuk-list">
-      <li>D1. The header shows the Defra logo, “DWT admin portal” and the environment tag, as on the other pages (DWTSPI-517).</li>
-      <li>D2. There is no navigation bar.</li>
-      <li>D3. A 10px line in <code>defra-green-dark</code> runs along the bottom of the header, across the full width of the page.</li>
-      <li>D4. The H1 is “You do not have access to this service”, in the large heading size (<code>govuk-heading-l</code>).</li>
-      <li>D5. Below the H1 is one paragraph: “If you think you should have access, email wastetracking_developers@defra.gov.uk.”</li>
-      <li>D6. The email address is a link (<code>govuk-link</code>) to <code>mailto:wastetracking_developers@defra.gov.uk</code>. The full stop after it is not part of the link.</li>
-      <li>D7. There is no button.</li>
-      <li>D8. The content is in a two-thirds width column.</li>
-      <li>D9. All spacing is the GOV.UK default for headings and paragraphs. There are no spacing overrides.</li>
-      <li>D10. The page matches the design reference.</li>
+      <li>D1. The header shows the Defra logo on the left, and “DWT admin portal” and the environment tag together in the centre of the page, as one group (DWTSPI-517). The tag is on the same line as “DWT admin portal”, with spacing unit 3 (15px) between them.</li>
+      <li>D2. On small screens, the logo, “DWT admin portal” and the tag are stacked and left aligned.</li>
+      <li>D3. There is no navigation bar.</li>
+      <li>D4. A 10px line in <code>defra-green-dark</code> runs along the bottom of the header, across the full width of the page.</li>
+      <li>D5. The H1 is “You do not have access to this service”, in the large heading size (<code>govuk-heading-l</code>).</li>
+      <li>D6. Below the H1 is one paragraph: “If you think you should have access, email wastetracking_developers@defra.gov.uk.”</li>
+      <li>D7. The email address is a link (<code>govuk-link</code>) to <code>mailto:wastetracking_developers@defra.gov.uk</code>. The full stop after it is not part of the link.</li>
+      <li>D8. There is no button.</li>
+      <li>D9. The content is in a two-thirds width column.</li>
+      <li>D10. The page is at least as tall as the window. When the content is short, the footer is at the bottom of the window. When the content is long, the page grows and the footer is below the content.</li>
+      <li>D11. All spacing is the GOV.UK default for headings and paragraphs. There are no spacing overrides.</li>
+      <li>D12. The page matches the design reference.</li>
     </ul>
 
     <h3 class="govuk-heading-s">Accessibility specification</h3>

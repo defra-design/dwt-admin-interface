@@ -263,6 +263,59 @@
   }
 }
 
+// Centred header title (version 13 and DWTSPI-598, to match the live service). The
+// service name and the environment tag are one group (.app-defra-header__title),
+// centred on the page between two equal columns, with the logo on the left. No
+// GOV.UK or Defra class centres a group in this header. On small screens the
+// header stacks and stays left aligned, as before.
+@media (min-width: 40.0625em) {
+  .app-defra-header--v5 .app-defra-header__inner--centred {
+    grid-template-columns: 1fr auto 1fr;
+  }
+
+  .app-defra-header__title {
+    grid-column: 2;
+    display: flex;
+    align-items: center;
+    gap: 15px; // spacing unit 3, between the service name and the tag
+  }
+
+  .app-defra-header__title .app-defra-header__environment {
+    grid-column: auto;
+  }
+}
+
+@media (max-width: 40.0625em) {
+  .app-defra-header__title {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+  }
+}
+
+// Page at least as tall as the window (version 13 and DWTSPI-598, to match the live
+// service): the footer sits at the bottom even on a short page. The header, the
+// content container and the footer are direct children of the body, so the
+// container takes the spare height. At 72.5em and wider the container has
+// auto side margins, which would shrink it to its content, so it is given its width.
+.app-full-height {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.app-full-height > .govuk-width-container {
+  flex: 1 0 auto;
+}
+
+@media (min-width: 72.5em) {
+  .app-full-height > .govuk-width-container {
+    width: 100%;
+  }
+}
+
 // Signed-in user in the header (case file concept): the name, role and a "Sign out" link, at the
 // right of the header on large screens and under the service name on small ones.
 // It uses the third column added for the v9 environment tag. No GOV.UK or Defra

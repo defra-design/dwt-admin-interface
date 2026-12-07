@@ -19,7 +19,9 @@
 {% endblock %}
 
 {# Wider page container (1100px) for this version only. See .app-width-wide in application.scss. #}
-{% set bodyClasses = "app-width-wide" %}
+{# The page is at least as tall as the window, so the footer is never halfway up the screen.
+   See .app-full-height in application.scss. #}
+{% set bodyClasses = "app-width-wide app-full-height" %}
 
 {% block govukHeader %}
   {% set onProduction = currentEnvironment === "production" %}
@@ -28,7 +30,7 @@
      second one would give the page two banner landmarks. #}
   <div class="app-defra-header app-defra-header--service app-defra-header--v5{% if hideNavigation %} app-defra-header--green-line{% endif %}">
     <div class="govuk-width-container">
-      <div class="app-defra-header__inner{% if environmentHeader %} app-defra-header__inner--environment{% endif %}">
+      <div class="app-defra-header__inner app-defra-header__inner--centred">
         <a href="/" class="app-defra-header__link">
           {# Crest is decorative; the visible name is in the SVG. Hidden text
              is the accessible name of the link (Defra branding: ignore the
@@ -36,14 +38,16 @@
           <img src="/public/images/defra-logo.svg" alt="" role="presentation" class="app-defra-header__logo" width="86" height="45">
           <span class="govuk-visually-hidden">Department for Environment, Food and Rural Affairs</span>
         </a>
-        <a href="/{{ version }}/start" class="app-defra-header__service-name">DWT admin portal</a>
-        {# The environment tag sits in the header, next to the service name. The link to the
-           other environment is under a "Change environment" heading on the list page. #}
-        {% if environmentHeader %}
-          <div class="app-defra-header__environment">
-            {{ govukTag({ text: environmentName, classes: "govuk-tag--purple" if onProduction else "govuk-tag--teal" }) }}
-          </div>
-        {% endif %}
+        {# The service name and the environment tag are one group, centred in the header. The link
+           to the other environment is under a "Change environment" heading on the list page. #}
+        <div class="app-defra-header__title">
+          <a href="/{{ version }}/start" class="app-defra-header__service-name">DWT admin portal</a>
+          {% if environmentHeader %}
+            <div class="app-defra-header__environment">
+              {{ govukTag({ text: environmentName, classes: "govuk-tag--purple" if onProduction else "govuk-tag--teal" }) }}
+            </div>
+          {% endif %}
+        </div>
       </div>
     </div>
     {# Mobile menu: the GOV.UK service navigation pattern. The button is hidden until
