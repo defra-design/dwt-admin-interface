@@ -1,0 +1,28 @@
+{#
+  The page shown when sign in fails (DWTSPI-532). A copy of
+  v9/sign-in/error-c-placeholder.html. The button starts the Microsoft sign in
+  again, not the sign in page.
+#}
+{% extends "layouts/v13.html" %}
+
+{% set version = "v13" %}
+{% set pageName = "There was a problem signing you in" %}
+{% set titleName = "Error: " + pageName %}
+{% set activeSection = "" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h1 class="govuk-heading-l">{{ pageName }}</h1>
+
+    <p class="govuk-body">You have not been signed in. You will need to try again.</p>
+
+    {{ govukButton({
+      text: "Try signing in again",
+      href: "/" + version + "/sign-in/account"
+    }) }}
+
+  </div>
+</div>
+{% endblock %}

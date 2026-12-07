@@ -1,0 +1,136 @@
+{% extends "layouts/prototype-hub.html" %}
+
+{% set pageName = "DWTSPI-598: Tell users who do not have access to the portal what to do" %}
+
+{% block beforeContent %}
+  {{ govukBackLink({ text: "Back to Jira tickets", href: "/jira-tickets" }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <span class="govuk-caption-l">DWTSPI-598</span>
+    <h1 class="govuk-heading-l">Tell users who do not have access to the portal what to do</h1>
+
+    <p class="govuk-body"><strong>Clickable prototype:</strong> <a class="govuk-link" href="/v13/sign-in">Version 13</a>. Select “Continue to sign in”, pick the account and enter any password. Then select “Account does not have access to the portal” under the password page.</p>
+
+    <div class="govuk-button-group">
+      {{ govukButton({
+        text: "View the design reference page",
+        href: "/jira-tickets/dwtspi-598/design-no-access",
+        classes: "govuk-button--secondary"
+      }) }}
+    </div>
+
+    <h2 class="govuk-heading-m">User story</h2>
+    <p class="govuk-body"><strong>As a</strong> member of Defra staff who signs in to the DWT admin portal without the role to use it,<br><strong>I want</strong> to be told I do not have access and who to contact,<br><strong>so that</strong> I know what to do to get access, if I should have it.</p>
+
+    <h2 class="govuk-heading-m">Context</h2>
+    <p class="govuk-body">The DWT admin portal is being opened up to civil servant users. To do that, access is controlled by role. A user who signs in with a Defra account that does not have the role for the portal cannot use it.</p>
+    <p class="govuk-body">This story adds the page those users see. It tells them they do not have access and gives an email address to use if they think they should. This story assumes the sign in with Microsoft Entra ID from DWTSPI-532 and the environment tag in the header from DWTSPI-517 have been built.</p>
+
+    <h2 class="govuk-heading-m">Acceptance criteria</h2>
+    <ol class="govuk-list govuk-list--number">
+      <li>Given a user signs in with a Defra account that does not have the role for the portal, then they see the no access page, and not the DWT admin portal page.</li>
+      <li>Given a user is on the no access page, then they cannot open any other page in the portal.</li>
+      <li>Given a user is on the no access page, when they select the email address, then their email program opens a new message to wastetracking_developers@defra.gov.uk.</li>
+      <li>Given a user signs in with a Defra account that has the role for the portal, then they see the DWT admin portal page, as in DWTSPI-532.</li>
+    </ol>
+
+    <h2 class="govuk-heading-m">Design details</h2>
+
+    <h3 class="govuk-heading-s">Components and patterns</h3>
+    {{ govukTable({
+      caption: "Components and patterns used",
+      captionClasses: "govuk-visually-hidden",
+      firstCellIsHeader: true,
+      head: [
+        { text: "Component or pattern" },
+        { text: "Source" },
+        { text: "Notes" }
+      ],
+      rows: [
+        [
+          { text: "Tag" },
+          { text: "GOV.UK Design System" },
+          { html: 'The environment tag in the header, as built for DWTSPI-517. No change to the tag itself. Guidance: <a class="govuk-link" href="https://design-system.service.gov.uk/components/tag/">Tag</a>.' }
+        ],
+        [
+          { text: "<code>app-defra-header--green-line</code>" | safe },
+          { text: "Bespoke" },
+          { text: "Adds a green line along the bottom of the header, on a page with no navigation. As built for DWTSPI-532. No change." }
+        ]
+      ]
+    }) }}
+
+    <h3 class="govuk-heading-s">Colours</h3>
+    {{ govukTable({
+      caption: "Colours used",
+      captionClasses: "govuk-visually-hidden",
+      firstCellIsHeader: true,
+      head: [
+        { text: "Name" },
+        { text: "Value" },
+        { text: "Source" },
+        { text: "Used for" }
+      ],
+      rows: [
+        [
+          { html: "<code>defra-green-dark</code>" },
+          { text: "#008531" },
+          { text: "Defra" },
+          { text: "Green line along the bottom of the header. The same colour as the navigation bar and the top of the footer." }
+        ]
+      ]
+    }) }}
+
+    <h3 class="govuk-heading-s">Design specification</h3>
+    <p class="govuk-body">This is a new page, so the specification describes the whole page.</p>
+
+    <h4 class="govuk-heading-s">No access page (new page)</h4>
+    <ul class="govuk-list">
+      <li>D1. The header shows the Defra logo, “DWT admin portal” and the environment tag, as on the other pages (DWTSPI-517).</li>
+      <li>D2. There is no navigation bar.</li>
+      <li>D3. A 10px line in <code>defra-green-dark</code> runs along the bottom of the header, across the full width of the page.</li>
+      <li>D4. The H1 is “You do not have access to this service”, in the large heading size (<code>govuk-heading-l</code>).</li>
+      <li>D5. Below the H1 is one paragraph: “If you think you should have access, email wastetracking_developers@defra.gov.uk.”</li>
+      <li>D6. The email address is a link (<code>govuk-link</code>) to <code>mailto:wastetracking_developers@defra.gov.uk</code>. The full stop after it is not part of the link.</li>
+      <li>D7. There is no button.</li>
+      <li>D8. The content is in a two-thirds width column.</li>
+      <li>D9. All spacing is the GOV.UK default for headings and paragraphs. There are no spacing overrides.</li>
+      <li>D10. The page matches the design reference.</li>
+    </ul>
+
+    <h3 class="govuk-heading-s">Accessibility specification</h3>
+    <p class="govuk-body">Meets WCAG 2.2 AA:</p>
+    <ol class="govuk-list govuk-list--number">
+      <li>The page has one banner (header), one main and one contentinfo (footer) landmark, and no navigation landmark (1.3.1).</li>
+      <li>The page has one H1, which is the first heading in the main content (1.3.1, 2.4.6).</li>
+      <li>The page title is “You do not have access to this service - External test - DWT admin portal”. In Production, “Production” replaces “External test” (2.4.2).</li>
+      <li>The link text is the email address, which says where the link goes. The link is not the only way to find the address, because it is also written on the page as the link text (2.4.4).</li>
+      <li>The link works with a keyboard and has the GOV.UK focus style, with a <code>yellow</code> background and a <code>black</code> bar (2.1.1, 2.4.7).</li>
+      <li>The environment is shown in the tag text, not by colour alone. The green line is decorative and carries no meaning (1.4.1).</li>
+      <li>At 320px wide and at 200% zoom, the page does not scroll sideways, and the logo, service name and tag do not overlap or get cut off (1.4.4, 1.4.10).</li>
+    </ol>
+
+    <h4 class="govuk-heading-s">How to test</h4>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>Run an automated check, such as axe or WAVE.</li>
+      <li>With only a keyboard, go to the email link and open it.</li>
+      <li>Check the page with a screen reader, such as NVDA or VoiceOver. The page title, the environment in the header and the link are read out.</li>
+      <li>Check the page at 320px wide and at 200% zoom.</li>
+    </ul>
+
+    <h2 class="govuk-heading-m">Out of scope</h2>
+    <ul class="govuk-list govuk-list--bullet">
+      <li>Signing out, and signing in with a different account. A user who signed in with the wrong account has no way to try another one yet, because there is no sign out action.</li>
+      <li>Giving users the role, and the names of the roles.</li>
+      <li>Saying why the user does not have access. The page gives the same content whatever the reason, for now.</li>
+      <li>The Microsoft sign in pages. They are hosted by Microsoft.</li>
+      <li>The sign in page, the error page and the DWT admin portal page (DWTSPI-532).</li>
+    </ul>
+
+  </div>
+</div>
+{% endblock %}

@@ -845,8 +845,22 @@ module.exports = [
   {
     id: 'sign-in',
     name: 'Sign in with Microsoft Entra ID',
-    summary: 'The landing page before sign in, and the page shown when sign in fails.',
+    summary: 'The landing page before sign in, and the pages shown when sign in fails or the account does not have access.',
     variants: [
+      {
+        label: 'DWTSPI-598: no access page',
+        source: 'Jira design',
+        href: '/jira-tickets/dwtspi-598/design-no-access',
+        difference: 'The design reference for the Version 13 no access page, with the environment tag and green line, and no button.',
+        rationaleHref: '/jira-tickets/dwtspi-598'
+      },
+      {
+        label: 'Version 13: no access page',
+        source: 'Prototype',
+        href: '/v13/sign-in/no-access',
+        difference: 'A separate page for someone who signs in with Entra ID but does not have the role for the portal. It says who to email for access, and has no button.',
+        rationaleHref: '/versions/v13'
+      },
       {
         label: 'DWTSPI-532: sign in page',
         source: 'Jira design',

@@ -1,0 +1,93 @@
+{% extends "layouts/prototype-hub.html" %}
+
+{% set pageName = "Version 13" %}
+
+{% block beforeContent %}
+  {{ govukBackLink({ text: "Back", href: "/design-and-build" }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <span class="govuk-caption-l">Waste Management Admin Portal prototype</span>
+    <h1 class="govuk-heading-l">
+      Version 13
+      {{ govukTag({ text: "Latest version", classes: "govuk-tag--blue govuk-!-margin-left-1" }) }}
+    </h1>
+
+    <p class="govuk-body">
+      <span class="govuk-!-font-weight-bold">Date of last change:</span> 7 December 2026<br>
+      <span class="govuk-!-font-weight-bold">User research status:</span> Not tested
+    </p>
+
+    <div>
+      {{ govukButton({
+        html: 'View prototype<span class="govuk-visually-hidden"> for version 13</span>',
+        href: "/v13/sign-in",
+        classes: "govuk-button--secondary"
+      }) }}
+    </div>
+
+    <p class="govuk-body">Select “Continue to sign in”, pick the account and enter any password to reach the DWT admin portal page. Links under the password page show what happens when sign in fails, or when the account does not have access.</p>
+
+  </div>
+</div>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-full">
+
+    {{ govukTable({
+      caption: "Changes in this version",
+      captionClasses: "govuk-table__caption--m",
+      firstCellIsHeader: true,
+      head: [
+        { text: "Area" },
+        { text: "Change" },
+        { text: "Reason for change" },
+        { text: "URLs" }
+      ],
+      rows: [
+        [
+          { text: "Scope" },
+          { text: "A copy of version 12, with the sign in pages and the DWT admin portal page. The other pages do not change." },
+          { text: "To design what happens when people sign in with Microsoft Entra ID." },
+          { html: '<a class="govuk-link" href="/v13/sign-in">/v13/sign-in</a>' }
+        ],
+        [
+          { text: "Sign in" },
+          { text: "The sign in page, mock Microsoft pages and error page from DWTSPI-532, as in version 9 idea C. Sign in is not enforced: the other pages still open without signing in." },
+          { text: "So the new page can be seen in the whole sign in journey. Not enforcing sign in keeps the other journeys easy to open in research." },
+          { html: '<a class="govuk-link" href="/v13/sign-in">/v13/sign-in</a>' }
+        ],
+        [
+          { text: "No access page" },
+          { text: "A new page for someone who signs in with Entra ID but whose account does not have the role for the portal. The H1 is “You do not have access to this service”, then “If you think you should have access, email wastetracking_developers@defra.gov.uk.” The email address is a link. There is no navigation, because they cannot use any page." },
+          { text: "The service needs role-based access so it can be made available to civil servant users. A user without the role needs to know what to do if they think they should have access. This follows the best practice of signposting users to who can help. It has not been tested with users yet. DWTSPI-532 had one error page for every cause, and users without the role need to know who to ask, not to try again. The content was provided by the team." },
+          { html: '<a class="govuk-link" href="/v13/sign-in/no-access">/v13/sign-in/no-access</a>' }
+        ]
+      ]
+    }) }}
+
+  </div>
+</div>
+
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <h2 class="govuk-heading-m" id="design-rationale">Design rationale</h2>
+
+    <p class="govuk-body">The no access page has the same header as the sign in page and the error page: the environment tag, and a green line instead of the navigation. It follows the GOV.UK pattern for pages that tell users they cannot go on: a clear H1 and what to do next.</p>
+
+    <p class="govuk-body">Out of scope: a way to sign out or sign in with a different account, in case the user picked the wrong one. There is no sign out action yet.</p>
+
+    <p class="govuk-body">Other design decisions are the same as in
+      <a class="govuk-link" href="/versions/v12#design-rationale">version 12</a> and
+      <a class="govuk-link" href="/jira-tickets/dwtspi-532">DWTSPI-532</a>. The ticket for the no access page is <a class="govuk-link" href="/jira-tickets/dwtspi-598">DWTSPI-598</a>.</p>
+
+    <p class="govuk-body">This version has its own session data. Credentials created in this version are not
+      shown in version 12, and the other way round. Clear prototype data between research sessions.</p>
+
+  </div>
+</div>
+{% endblock %}

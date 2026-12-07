@@ -1,0 +1,56 @@
+{#
+  Check the details, then send the credentials. Based on the GOV.UK "Check your
+  answers" pattern.
+
+  - A summary list of what will be sent, with links to change the client name
+    (only when generating new credentials) and the email address. Nothing is sent until the user selects Send.
+  - The client ID, client secret and date are not shown. The service emails them.
+  - Cancel goes to the software provider page when adding or replacing a secret,
+    and to the software provider list for new credentials.
+#}
+{% extends "layouts/v13.html" %}
+
+{% set version = "v13" %}
+{% set pageName = "Send credentials" %}
+{% set activeSection = "providers" %}
+
+{% block beforeContent %}
+  {{ govukBackLink({ text: "Back", href: providersPath + "/" + credential.id + "/created" }) }}
+{% endblock %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    <span class="govuk-caption-l">{{ credential.clientName }}</span>
+    <h1 class="govuk-heading-l">Send credentials</h1>
+
+    {{ govukSummaryList({
+      classes: "govuk-!-margin-bottom-8",
+      rows: [
+        {
+          key: { text: "Client name" },
+          value: { text: credential.clientName },
+          actions: { items: [{ href: providersPath + "/" + credential.id + "/edit?from=confirm", text: "Change", visuallyHiddenText: "client name" }] } if credential.pendingAction == "created" else undefined
+        },
+        {
+          key: { text: "Email address" },
+          value: { text: email },
+          actions: { items: [{ href: providersPath + "/" + credential.id + "/created?from=confirm", text: "Change", visuallyHiddenText: "email address" }] }
+        },
+        { key: { text: "Environment" }, value: { text: environmentName } }
+      ]
+    }) }}
+
+    <form method="post" action="{{ providersPath }}/{{ credential.id }}/confirm-email" novalidate>
+
+      <div class="govuk-button-group">
+        {{ govukButton({ text: "Send", preventDoubleClick: true }) }}
+        <a class="govuk-link" href="{{ cancelHref }}">Cancel</a>
+      </div>
+
+    </form>
+
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,70 @@
+{#
+  Enter the software provider's email address, for new credentials, a replaced
+  secret and an added secret. The secret is never shown to the admin user: the
+  service emails it to the software provider. Continue goes to the page that
+  checks the address, then sending goes to the software provider page, which
+  confirms what was sent (see routes.js).
+
+  - One question, the email address, with the GOV.UK email address pattern.
+    It is someone else's address, so the browser does not fill it in.
+  - One button, "Continue", with a Cancel link. From the Change link on the
+    Send credentials page, Cancel goes back to that page.
+#}
+{% extends "layouts/v13.html" %}
+
+{% set version = "v13" %}
+{% set pageName = ("Error: " if errorList.length else "") + "Enter the software provider’s email address" %}
+{% set activeSection = "providers" %}
+
+{% block content %}
+<div class="govuk-grid-row">
+  <div class="govuk-grid-column-two-thirds">
+
+    {% if errorList.length %}
+      {{ govukErrorSummary({ titleText: "There is a problem", errorList: errorList }) }}
+    {% endif %}
+
+    <span class="govuk-caption-l">{{ credential.clientName }}</span>
+    <h1 class="govuk-heading-l">Enter the software provider’s email address</h1>
+
+    <form method="post" action="{{ providersPath }}/{{ credential.id }}/created{{ '?from=confirm' if fromConfirm }}" novalidate>
+
+      {# Shown only with JavaScript (see initEmailEcho in application.js). The
+         visible echo is hidden from screen readers. The visually hidden live
+         region announces it, a second after the user stops typing. #}
+      {{ govukInput({
+        id: "email",
+        name: "email",
+        type: "email",
+        label: { text: "Email address", classes: "govuk-label--s" },
+        classes: "govuk-!-width-two-thirds",
+        value: values.email,
+        errorMessage: { text: errors.email } if errors.email else undefined,
+        autocomplete: "off",
+        spellcheck: false
+      }) }}
+
+      {# After the input's form group, not inside it, so it sits under the field. #}
+      <div data-email-echo="email" hidden>
+        {{ govukInsetText({
+          html: '<p class="govuk-body govuk-!-margin-bottom-1" aria-hidden="true">An email will be sent to:</p><p class="govuk-body-l govuk-!-margin-bottom-0" aria-hidden="true" data-email-echo-text></p>',
+          classes: "govuk-!-width-two-thirds govuk-!-margin-top-0"
+        }) }}
+      </div>
+      <div class="govuk-visually-hidden" role="status" aria-live="polite" data-email-echo-status></div>
+
+      <div class="govuk-button-group govuk-!-margin-top-8">
+        {{ govukButton({ text: "Continue", preventDoubleClick: true }) }}
+        {# From the Change link on Send credentials, Cancel goes back there. Otherwise, new credentials are not created until Send, so Cancel goes to the list. Adding or replacing a secret goes back to where the user started. #}
+        {% if fromConfirm %}
+          <a class="govuk-link" href="{{ providersPath }}/{{ credential.id }}/confirm-email">Cancel</a>
+        {% else %}
+          <a class="govuk-link" href="{{ providersPath }}{{ '' if credential.pendingAction == 'created' else '/' + credential.id }}">Cancel</a>
+        {% endif %}
+      </div>
+
+    </form>
+
+  </div>
+</div>
+{% endblock %}
